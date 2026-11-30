@@ -11,6 +11,7 @@
 - [נראות ב-ChatGPT ובמנועי AI (GEO)](https://growthwithmoran.com/services/geo/): יותר לקוחות שואלים את ChatGPT לפני שהם מחפשים בגוגל. בודקים מה הוא אומר על העסק שלכם, ומשפרים את האתר והתוכן כדי שיופיע בתשובות.
 
 ## מדריכים
+- [איך בניתי שני אתרי SEO פרוגרמטי מדאטה ציבורי, עם Claude ו-MCP](https://growthwithmoran.com/guides/programmatic-seo-case-study/): התהליך המלא מאחורי fccid.info ו-510kdb.com: בחירת נישה לפי נתוני חיפוש, משיכת דאטה ציבורי, תבניות שמייצרות עשרות אלפי עמודים, ואינדוקס בגוגל.
 - [איך לבדוק אם ההמרות ב-Google Ads נספרות נכון](https://growthwithmoran.com/guides/google-ads-conversions-check/): בדיקה של 15 דקות שמגלה אם גוגל לומד מלידים אמיתיים או ממספרים מנופחים: המרות ראשיות, ספירה כפולה, סטטוס התג ו-Enhanced Conversions.
 - [למה GA4 ו-Google Ads מראים מספר המרות שונה](https://growthwithmoran.com/guides/ga4-vs-google-ads-numbers/): שבע סיבות נפוצות לפער בין GA4 ל-Google Ads, איך לזהות כל אחת, ומתי הפער הוא בעיה אמיתית ומתי הוא פשוט הבדל בשיטת הספירה.
 - [איך מלמדים את Google Ads אילו לידים הפכו ללקוחות](https://growthwithmoran.com/guides/offline-conversions-crm/): Offline Conversions בפשטות: שומרים את ה-gclid עם הליד ב-CRM, ומעבירים לגוגל מי סגר עסקה ובאיזה סכום, כדי שהקמפיינים יחפשו עוד לקוחות כאלה.
