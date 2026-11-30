@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads | Growth With Moran</title>
+<meta name="description" content="הגדרה ב-Google Tag Manager שמודדת כל לחיצה על קישור וואטסאפ באתר כאירוע ב-GA4 וכהמרה ב-Google Ads, וגם מה הגבולות של המדידה הזו.">
+<link rel="canonical" href="https://growthwithmoran.com/guides/whatsapp-click-tracking/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads">
+<meta property="og:description" content="הגדרה ב-Google Tag Manager שמודדת כל לחיצה על קישור וואטסאפ באתר כאירוע ב-GA4 וכהמרה ב-Google Ads, וגם מה הגבולות של המדידה הזו.">
+<meta property="og:url" content="https://growthwithmoran.com/guides/whatsapp-click-tracking/">
+<meta property="og:site_name" content="Growth With Moran">
+<meta name="theme-color" content="#4a0638">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads", "description": "הגדרה ב-Google Tag Manager שמודדת כל לחיצה על קישור וואטסאפ באתר כאירוע ב-GA4 וכהמרה ב-Google Ads, וגם מה הגבולות של המדידה הזו.", "inLanguage": "he", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "מורן ויזל", "url": "https://growthwithmoran.com/about/"}, "publisher": {"@type": "Organization", "name": "Growth With Moran"}, "mainEntityOfPage": "https://growthwithmoran.com/guides/whatsapp-click-tracking/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ראשי", "item": "https://growthwithmoran.com/"}, {"@type": "ListItem", "position": 2, "name": "מדריכים", "item": "https://growthwithmoran.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "GA4 ומדידה", "item": "https://growthwithmoran.com/guides/#tracking"}, {"@type": "ListItem", "position": 4, "name": "איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads"}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/">Growth<span>With</span>Moran</a>
+    <nav class="menu" aria-label="ניווט ראשי">
+      <a href="/services/">שירותים</a>
+      <a href="/guides/">מדריכים</a>
+      <a href="/about/">מי אני</a>
+      <a href="/contact/">צור קשר</a>
+    </nav>
+    <a class="btn btn-sm" href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow">וואטסאפ</a>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="crumbs" aria-label="פירורי לחם"><a href="/">ראשי</a> / <a href="/guides/">מדריכים</a> / <a href="/guides/#tracking">GA4 ומדידה</a> / <span>איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads</span></nav></div>
+
+<article class="wrap article">
+  <p class="eyebrow">מדידה</p>
+  <h1>איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads</h1>
+  <p class="lead">הגדרה ב-Google Tag Manager שמודדת כל לחיצה על קישור וואטסאפ באתר כאירוע ב-GA4 וכהמרה ב-Google Ads, וגם מה הגבולות של המדידה הזו.</p>
+  <p class="meta">מורן ויזל · עודכן <time datetime="2026-11-26">2026-11-26</time> · דקת קריאה</p>
+  <nav class="toc"><strong>בעמוד הזה</strong><ol><li><a href="#s2">שלב 1: טריגר ב-Google Tag Manager</a></li><li><a href="#s6">שלב 2: אירוע ב-GA4</a></li><li><a href="#s8">שלב 3: המרה ב-Google Ads</a></li><li><a href="#s10">שלב 4: בדיקה</a></li><li><a href="#s12">הגבול של המדידה</a></li></ol></nav>
+  <div class="prose"><p>בישראל חלק גדול מהפניות מגיע בוואטסאפ ולא בטופס. אם הקליקים האלה לא נמדדים, הקמפיינים נראים גרועים יותר ממה שהם, ואין לאלגוריתם ממה ללמוד.</p>
+<h2 id="s2">שלב 1: טריגר ב-Google Tag Manager</h2>
+<p>יוצרים טריגר מסוג <strong>Click - Just Links</strong>, שמופעל רק כאשר <code>Click URL</code> מכיל אחד מאלה:</p>
+<ul><li><code>wa.me</code></li><li><code>api.whatsapp.com</code></li><li><code>web.whatsapp.com</code></li></ul>
+<p>אפשר לאחד אותם בתנאי אחד עם <strong>matches RegEx</strong>: <code>wa\.me|whatsapp\.com</code></p>
+<h2 id="s6">שלב 2: אירוע ב-GA4</h2>
+<p>תג <strong>GA4 Event</strong> בשם <code>whatsapp_click</code>, עם פרמטר <code>page_location</code> ואם רוצים גם <code>link_url</code>. ב-GA4 מסמנים את האירוע כ-<strong>Key event</strong>.</p>
+<h2 id="s8">שלב 3: המרה ב-Google Ads</h2>
+<p>תג <strong>Google Ads Conversion Tracking</strong> עם אותו טריגר. בהגדרות ההמרה בוחרים <strong>Count: One</strong>, כדי שאדם שלחץ שלוש פעמים ייספר פעם אחת.</p>
+<h2 id="s10">שלב 4: בדיקה</h2>
+<p>ב-<strong>Preview</strong> של GTM לוחצים על כפתור הוואטסאפ ובודקים ששני התגים עלו פעם אחת. כדאי לבדוק גם במובייל, כי שם הקישור פותח את האפליקציה.</p>
+<h2 id="s12">הגבול של המדידה</h2>
+<p>לחיצה על וואטסאפ היא לא ליד. חלק מהאנשים לוחצים ולא שולחים הודעה. לכן:</p>
+<ul><li>אם יש גם טפסים, כדאי לתת לקליק וואטסאפ ערך נמוך יותר.</li><li>הודעה מוכנה מראש בקישור, כמו "הגעתי מגוגל", עוזרת לזהות בשיחה מאיפה הלקוח הגיע.</li><li>הצעד הבא הוא לחבר את השיחות ל-CRM ולהעביר לגוגל רק את אלה שהפכו לליד אמיתי.</li></ul></div>
+  <aside class="svc-box"><strong>צריכים עזרה עם זה?</strong><p>הקמה ותיקון של GA4 ו-GTM: אירועים נכונים, מדידת טפסים, טלפון ווואטסאפ, Consent Mode, ובדיקה שהמספרים ב-GA4 וב-Google Ads מסתדרים.</p><a href="/services/tracking/">על שירות GA4 ומדידה</a></aside>
+  <section class="cta-box">
+  <h2>רוצים שאסתכל על החשבון שלכם?</h2>
+  <p>שיחה קצרה בוואטסאפ, בלי התחייבות. אגיד לכם מה הייתי בודק קודם ואיפה לדעתי הכסף הולך לאיבוד.</p>
+  <a class="btn" href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow">לשלוח הודעה בוואטסאפ</a>
+</section>
+  <section class="block"><h2>עוד מדריכים</h2><div class="grid"><a class="card" href="/guides/google-ads-conversions-check/"><span class="tag">Google Ads</span><h3>איך לבדוק אם ההמרות ב-Google Ads נספרות נכון</h3><p>בדיקה של 15 דקות שמגלה אם גוגל לומד מלידים אמיתיים או ממספרים מנופחים: המרות ראשיות, ספירה כפולה, סטטוס התג ו-Enhanced Conversions.</p></a><a class="card" href="/guides/ga4-vs-google-ads-numbers/"><span class="tag">GA4</span><h3>למה GA4 ו-Google Ads מראים מספר המרות שונה</h3><p>שבע סיבות נפוצות לפער בין GA4 ל-Google Ads, איך לזהות כל אחת, ומתי הפער הוא בעיה אמיתית ומתי הוא פשוט הבדל בשיטת הספירה.</p></a><a class="card" href="/guides/offline-conversions-crm/"><span class="tag">Attribution</span><h3>איך מלמדים את Google Ads אילו לידים הפכו ללקוחות</h3><p>Offline Conversions בפשטות: שומרים את ה-gclid עם הליד ב-CRM, ומעבירים לגוגל מי סגר עסקה ובאיזה סכום, כדי שהקמפיינים יחפשו עוד לקוחות כאלה.</p></a></div></section>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="logo">Growth<span>With</span>Moran</div>
+      <p>צמיחה שמבוססת על דאטה: Google Ads, אנליטיקס, SEO ו-CRO</p>
+    </div>
+    <div>
+      <strong>שירותים</strong>
+      <a href="/services/google-ads/">Google Ads</a><a href="/services/tracking/">GA4 ומדידה</a><a href="/services/attribution/">Attribution ו-CRM</a><a href="/services/seo/">SEO</a><a href="/services/cro/">CRO</a><a href="/services/geo/">נראות ב-AI</a>
+    </div>
+    <div>
+      <strong>יצירת קשר</strong>
+      <a href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow">וואטסאפ: 054-7558358</a>
+      <a href="https://check.growthwithmoran.com">בדיקה חינמית: איך ChatGPT רואה את העסק</a>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 Growth With Moran</div>
+</footer>
+<a class="wa-float" href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow" aria-label="שליחת הודעה בוואטסאפ">
+<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>
+</a>
+</body>
+</html>

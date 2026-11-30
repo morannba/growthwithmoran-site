@@ -1,0 +1,21 @@
+slug,title,service,kicker,notes
+enhanced-conversions-leads,מה זה Enhanced Conversions for Leads ואיך מפעילים אותו,attribution,Attribution,זיהוי לידים לפי מייל או טלפון מוצפן; מתי עדיף על gclid; דרישות פרטיות
+google-ads-call-tracking,איך מודדים שיחות טלפון מגוגל אדס,google-ads,Google Ads,call extensions; מספר גוגל להעברת שיחות; קליק על טלפון באתר; משך שיחה מינימלי
+ga4-form-submission-event,איך מודדים שליחת טופס ב-GA4 בלי לספור פעמיים,tracking,GA4,form_submit אוטומטי מול אירוע ידני; עמוד תודה; טפסי AJAX; בדיקה ב-DebugView
+gtm-preview-debug,איך בודקים תגים עם Preview ב-Google Tag Manager,tracking,מדידה,Tag Assistant; מה לחפש; תגים שלא עלו; טריגרים
+utm-naming-convention,איך לבנות שמות UTM שלא הורסים את הדוחות,attribution,Attribution,אותיות קטנות; source/medium/campaign; טבלת שמות; טעויות נפוצות
+consent-mode-v2-israel,Consent Mode v2: מה עסק ישראלי צריך לדעת,tracking,מדידה,מתי חובה; basic מול advanced; השפעה על Google Ads; מידול
+google-ads-brand-campaign,האם כדאי לשלם על חיפושים של שם העסק שלכם,google-ads,Google Ads,קמפיין מותג; מתחרים שמתמודדים על השם; עלות נמוכה; הפרדה מגנרי
+google-ads-budget-small-business,כמה תקציב צריך כדי שגוגל אדס יעבוד,google-ads,Google Ads,חישוב לפי עלות קליק ויחס המרה; מינימום נתונים ללמידה; לא להמציא מספרים
+google-ads-target-cpa-when,מתי לעבור ל-Target CPA ומתי זה מוקדם מדי,google-ads,Google Ads,כמות המרות; יציבות; מעבר הדרגתי; טעויות
+looker-studio-marketing-report,איך בונים דוח שיווק אחד ב-Looker Studio,attribution,Attribution,מקורות נתונים; עלות לליד ולקוח; מה לא לשים בדוח
+hubspot-google-ads-offline,איך מחברים את HubSpot ל-Google Ads להמרות אופליין,attribution,Attribution,חיבור מובנה; שלבי עסקה; מה להעביר
+landing-page-mobile-checklist,רשימת בדיקה לדף נחיתה במובייל,cro,CRO,מהירות; טופס קצר; כפתור קבוע; התאמת מסר
+form-fields-conversion,כמה שדות צריך בטופס לידים,cro,CRO,איזון בין כמות לאיכות; שדה תקציב כמסנן; ניסוי
+microsoft-clarity-guide,איך להשתמש ב-Microsoft Clarity כדי להבין למה אנשים עוזבים,cro,CRO,הקלטות; rage clicks; מפות חום; פרטיות
+search-console-not-indexed,למה עמודים באתר לא נכנסים לאינדקס של גוגל,seo,SEO,Crawled not indexed; Discovered not indexed; קישורים פנימיים; תוכן דליל
+long-tail-keywords-small-business,איך עסק קטן מוצא ביטויי לונג טייל שמביאים לקוחות,seo,SEO,מונחי חיפוש מגוגל אדס; Search Console; שאלות ממכירות
+internal-linking-service-pages,קישור פנימי: איך מחזקים עמודי שירות,seo,SEO,מדריך שמקשר לשירות; טקסט עוגן; היררכיה
+robots-txt-ai-bots,איך לבדוק אם האתר חוסם את הבוטים של ChatGPT,geo,נראות ב-AI,GPTBot; OAI-SearchBot; Cloudflare; בדיקה
+schema-local-business,נתונים מובנים לעסק מקומי: מה באמת צריך,geo,נראות ב-AI,LocalBusiness; ProfessionalService; FAQ; בדיקה בכלי של גוגל
+llms-txt-what-is,מה זה llms.txt והאם כדאי להוסיף אותו,geo,נראות ב-AI,מה ידוע ומה לא; עלות נמוכה; לא להבטיח תוצאות

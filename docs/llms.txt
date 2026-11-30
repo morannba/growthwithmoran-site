@@ -1,0 +1,23 @@
+# Growth With Moran
+
+> צמיחה שמבוססת על דאטה: Google Ads, אנליטיקס, SEO ו-CRO. ייעוץ וניהול לעסקים בישראל.
+
+## שירותים
+- [ניהול קמפיינים ב-Google Ads לעסקים שמשקיעים בפרסום](https://growthwithmoran.com/services/google-ads/): ניהול ואופטימיזציה של Google Ads עם דגש על לקוחות ולא על לידים: מדידה נכונה, מבנה חשבון, מונחי חיפוש, Performance Max והעברת נתוני מכירות לגוגל.
+- [הטמעת מדידה: GA4, Google Tag Manager והמרות](https://growthwithmoran.com/services/tracking/): הקמה ותיקון של GA4 ו-GTM: אירועים נכונים, מדידת טפסים, טלפון ווואטסאפ, Consent Mode, ובדיקה שהמספרים ב-GA4 וב-Google Ads מסתדרים.
+- [Attribution וחיבור ה-CRM לקמפיינים](https://growthwithmoran.com/services/attribution/): לדעת איזה ערוץ מביא לקוחות ולא רק לידים: שמירת מקור הליד ב-CRM, העברת מכירות חזרה ל-Google Ads ו-Meta, ודוח אחד שמחבר שיווק להכנסה.
+- [קידום אורגני (SEO) שמבוסס על כוונת חיפוש](https://growthwithmoran.com/services/seo/): SEO טכני ותוכן לונג טייל: תיקון בעיות סריקה ואינדוקס, מבנה אתר נכון, ועמודים שעונים על שאלות ספציפיות של לקוחות עם כוונת קנייה.
+- [אופטימיזציה להמרות (CRO) ודפי נחיתה](https://growthwithmoran.com/services/cro/): למצוא איפה אנשים נוטשים ולמה: ניתוח משפך, הקלטות גלישה, טפסים ודפי נחיתה, ובדיקה של כל שינוי במספרים במקום לפי תחושה.
+- [נראות ב-ChatGPT ובמנועי AI (GEO)](https://growthwithmoran.com/services/geo/): יותר לקוחות שואלים את ChatGPT לפני שהם מחפשים בגוגל. בודקים מה הוא אומר על העסק שלכם, ומשפרים את האתר והתוכן כדי שיופיע בתשובות.
+
+## מדריכים
+- [איך לבדוק אם ההמרות ב-Google Ads נספרות נכון](https://growthwithmoran.com/guides/google-ads-conversions-check/): בדיקה של 15 דקות שמגלה אם גוגל לומד מלידים אמיתיים או ממספרים מנופחים: המרות ראשיות, ספירה כפולה, סטטוס התג ו-Enhanced Conversions.
+- [למה GA4 ו-Google Ads מראים מספר המרות שונה](https://growthwithmoran.com/guides/ga4-vs-google-ads-numbers/): שבע סיבות נפוצות לפער בין GA4 ל-Google Ads, איך לזהות כל אחת, ומתי הפער הוא בעיה אמיתית ומתי הוא פשוט הבדל בשיטת הספירה.
+- [איך מלמדים את Google Ads אילו לידים הפכו ללקוחות](https://growthwithmoran.com/guides/offline-conversions-crm/): Offline Conversions בפשטות: שומרים את ה-gclid עם הליד ב-CRM, ומעבירים לגוגל מי סגר עסקה ובאיזה סכום, כדי שהקמפיינים יחפשו עוד לקוחות כאלה.
+- [איך מודדים קליקים על וואטסאפ ב-GA4 וב-Google Ads](https://growthwithmoran.com/guides/whatsapp-click-tracking/): הגדרה ב-Google Tag Manager שמודדת כל לחיצה על קישור וואטסאפ באתר כאירוע ב-GA4 וכהמרה ב-Google Ads, וגם מה הגבולות של המדידה הזו.
+- [Performance Max מביא לידים לא איכותיים? 6 דברים לבדוק](https://growthwithmoran.com/guides/pmax-lead-quality/): למה קמפייני Performance Max לעסקי לידים מביאים לפעמים טפסים מזויפים ולא רלוונטיים, ושישה דברים לבדוק לפני שמכבים אותם.
+- [איך למצוא תקציב שהולך לאיבוד בדוח מונחי החיפוש](https://growthwithmoran.com/guides/search-terms-wasted-budget/): דרך מסודרת לקרוא את דוח מונחי החיפוש ב-Google Ads, לזהות חיפושים שלא יביאו לקוחות, ולבנות רשימת מילות שלילה שחוסכת כסף כל חודש.
+- [איך לבדוק מה ChatGPT אומר על העסק שלכם](https://growthwithmoran.com/guides/chatgpt-business-visibility/): בדיקה ידנית פשוטה, מה לחפש בתשובות, ושלושה דברים באתר שמשפיעים על הסיכוי ש-ChatGPT ימליץ עליכם.
+
+## יצירת קשר
+- וואטסאפ: +972-54-7558358
