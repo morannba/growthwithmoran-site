@@ -1,6 +1,6 @@
 ---
 title: מתי לעבור ל-Target CPA ומתי זה מוקדם מדי
-seo_title: מתי לעבור ל-Target CPA בגוגל אדס (ומתי זה מוקדם מדי)
+seo_title: Target CPA בגוגל אדס: מתי לעבור ליעד עלות להמרה
 kicker: Google Ads
 service: google-ads
 date: 2026-12-11

@@ -1,6 +1,6 @@
 ---
 title: Consent Mode v2: מה עסק ישראלי צריך לדעת
-seo_title: Consent Mode v2 לעסקים בישראל: מתי חובה, Basic מול Advanced
+seo_title: Consent Mode v2 בישראל: באנר עוגיות, Basic מול Advanced וגוגל אדס
 kicker: מדידה
 service: tracking
 date: 2026-12-11

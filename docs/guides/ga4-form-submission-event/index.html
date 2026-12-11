@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מדידת שליחת טופס ב-GA4 בלי ספירה כפולה (GTM, עמוד תודה, AJAX) | Growth With Moran</title>
+<title>מדידת טפסים בגוגל אנליטיקס 4 (GA4) בלי ספירה כפולה | Growth With Moran</title>
 <meta name="description" content="למה האירוע form_submit האוטומטי של GA4 מנפח את הלידים, שלוש דרכים אמינות למדוד טופס (עמוד תודה, אירוע הצלחה, dataLayer), ואיך בודקים ב-DebugView שכל ליד נספר פעם אחת.">
 <link rel="canonical" href="https://growthwithmoran.com/guides/ga4-form-submission-event/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="מדידת שליחת טופס ב-GA4 בלי ספירה כפולה (GTM, עמוד תודה, AJAX)">
+<meta property="og:title" content="מדידת טפסים בגוגל אנליטיקס 4 (GA4) בלי ספירה כפולה">
 <meta property="og:description" content="למה האירוע form_submit האוטומטי של GA4 מנפח את הלידים, שלוש דרכים אמינות למדוד טופס (עמוד תודה, אירוע הצלחה, dataLayer), ואיך בודקים ב-DebugView שכל ליד נספר פעם אחת.">
 <meta property="og:url" content="https://growthwithmoran.com/guides/ga4-form-submission-event/">
 <meta property="og:site_name" content="Growth With Moran">
@@ -42,7 +42,7 @@
   <p class="lead">למה האירוע form_submit האוטומטי של GA4 מנפח את הלידים, שלוש דרכים אמינות למדוד טופס (עמוד תודה, אירוע הצלחה, dataLayer), ואיך בודקים ב-DebugView שכל ליד נספר פעם אחת.</p>
   <p class="meta">מורן ויזל · עודכן <time datetime="2026-12-11">2026-12-11</time> · 5 דקות קריאה</p>
   <nav class="toc"><strong>בעמוד הזה</strong><ol><li><a href="#s2">למה form_submit האוטומטי לא מספיק</a></li><li><a href="#s6">דרך 1: עמוד תודה</a></li><li><a href="#s11">דרך 2: אירוע הצלחה של מערכת הטפסים</a></li><li><a href="#s17">דרך 3: dataLayer מהקוד (הכי אמינה)</a></li><li><a href="#s21">מה עם הטריגר Form Submission של GTM</a></li><li><a href="#s23">איך בודקים שכל ליד נספר פעם אחת</a></li><li><a href="#s25">ואז ל-Google Ads</a></li></ol></nav>
-  <div class="prose"><p>כמעט בכל חשבון GA4 שאני פותח, מספר הלידים ב-GA4 לא תואם את מספר הפניות שהגיעו בפועל. לפעמים יש יותר, לפעמים פחות, ולרוב שתי הבעיות קיימות ביחד. זה לא משנה רק את הדוח: כשמייבאים את האירוע ל-Google Ads, הקמפיינים לומדים מהמספר הלא נכון.</p>
+  <div class="prose"><p>כמעט בכל חשבון גוגל אנליטיקס 4 (GA4) שאני פותח, מספר הלידים ב-GA4 לא תואם את מספר הפניות שהגיעו בפועל. לפעמים יש יותר, לפעמים פחות, ולרוב שתי הבעיות קיימות ביחד. זה לא משנה רק את הדוח: כשמייבאים את האירוע ל-Google Ads, הקמפיינים לומדים מהמספר הלא נכון.</p>
 <h2 id="s2">למה form_submit האוטומטי לא מספיק</h2>
 <p>כשמדידה משופרת (Enhanced measurement) פעילה עם <strong>Form interactions</strong>, GA4 שולח אירוע <code>form_submit</code> לבד. נשמע נוח, אבל יש לו שלוש בעיות:</p>
 <ul><li><strong>נשלח גם כשהטופס נכשל.</strong> האירוע מבוסס על ניסיון שליחה בדפדפן, לא על כך שהשרת קיבל את הפנייה. גולש ששכח שדה חובה ולחץ שלוש פעמים יכול להיספר שלוש פעמים.</li><li><strong>מפספס טפסים מודרניים.</strong> טפסים שנשלחים ב-JavaScript בלי אירוע submit רגיל של הדפדפן (הרבה טפסי AJAX, חלק מבוני האתרים, טפסים בתוך iframe) לא נספרים בכלל.</li><li><strong>לא מבדיל בין טפסים.</strong> טופס הרשמה לניוזלטר, חיפוש באתר וטופס "צור קשר" נספרים כאותו אירוע.</li></ul>
