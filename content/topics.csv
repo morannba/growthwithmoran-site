@@ -19,3 +19,7 @@ internal-linking-service-pages,קישור פנימי: איך מחזקים עמו
 robots-txt-ai-bots,איך לבדוק אם האתר חוסם את הבוטים של ChatGPT,geo,נראות ב-AI,GPTBot; OAI-SearchBot; Cloudflare; בדיקה
 schema-local-business,נתונים מובנים לעסק מקומי: מה באמת צריך,geo,נראות ב-AI,LocalBusiness; ProfessionalService; FAQ; בדיקה בכלי של גוגל
 llms-txt-what-is,מה זה llms.txt והאם כדאי להוסיף אותו,geo,נראות ב-AI,מה ידוע ומה לא; עלות נמוכה; לא להבטיח תוצאות
+conversion-rate-benchmarks,יחס המרה ממוצע: מה נחשב טוב לאתר לידים ולדף נחיתה,cro,CRO,"DataForSEO IL 2026-12: יחס המרה 70/mo; לא להמציא ממוצעים, רק טווחים ממקורות"
+ga4-reports-business-owners,גוגל אנליטיקס 4 לבעלי עסקים: 5 הדוחות שבאמת חשוב לראות,tracking,GA4,"גוגל אנליטיקס 1300/mo KD 6; קהל: בעלי עסקים שמפרסמים"
+choose-google-ads-expert,איך לבחור מומחה גוגל אדס: שאלות לשאול לפני שמתחילים,google-ads,Google Ads,"מומחה גוגל אדס 70/mo CPC ~28; גישה לחשבון בבעלות הלקוח; דוחות"
+google-ads-no-leads-checklist,גוגל אדס לא מביא לידים: רשימת בדיקה לפני שמוותרים,google-ads,Google Ads,מדידה; מונחי חיפוש; דף נחיתה; תקציב; אסטרטגיית בידינג

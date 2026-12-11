@@ -2,7 +2,7 @@
 title: ניהול קמפיינים ב-Google Ads לעסקים שמשקיעים בפרסום
 short: Google Ads
 order: 1
-seo_title: ניהול קמפיינים בגוגל (Google Ads) לעסקים
+seo_title: מומחה גוגל אדס: ניהול קמפיינים בגוגל (Google Ads) לעסקים
 description: ניהול ואופטימיזציה של Google Ads עם דגש על לקוחות ולא על לידים: מדידה נכונה, מבנה חשבון, מונחי חיפוש, Performance Max והעברת נתוני מכירות לגוגל.
 cta: רוצים שאעבור על חשבון ה-Google Ads שלכם?
 ---

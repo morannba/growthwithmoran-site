@@ -11,6 +11,11 @@
 - [נראות ב-ChatGPT ובמנועי AI (GEO)](https://growthwithmoran.com/services/geo/): יותר לקוחות שואלים את ChatGPT לפני שהם מחפשים בגוגל. בודקים מה הוא אומר על העסק שלכם, ומשפרים את האתר והתוכן כדי שיופיע בתשובות.
 
 ## מדריכים
+- [Consent Mode v2: מה עסק ישראלי צריך לדעת](https://growthwithmoran.com/guides/consent-mode-v2-israel/): מתי Consent Mode v2 באמת חובה לאתר ישראלי, מה ההבדל בין Basic ל-Advanced, איך זה משפיע על רימרקטינג ועל ההמרות ב-Google Ads, ואיך בודקים שההטמעה עובדת.
+- [מה זה Enhanced Conversions for Leads ואיך מפעילים אותו](https://growthwithmoran.com/guides/enhanced-conversions-leads/): איך מלמדים את Google Ads אילו לידים הפכו ללקוחות בלי לשמור gclid: מה נאסף בטופס, איך הנתונים מוצפנים, איך מעלים את הסטטוס מה-CRM, ומה השתנה ב-2026.
+- [איך מודדים שליחת טופס ב-GA4 בלי לספור פעמיים](https://growthwithmoran.com/guides/ga4-form-submission-event/): למה האירוע form_submit האוטומטי של GA4 מנפח את הלידים, שלוש דרכים אמינות למדוד טופס (עמוד תודה, אירוע הצלחה, dataLayer), ואיך בודקים ב-DebugView שכל ליד נספר פעם אחת.
+- [מתי לעבור ל-Target CPA ומתי זה מוקדם מדי](https://growthwithmoran.com/guides/google-ads-target-cpa-when/): ארבעה תנאים שצריכים להתקיים לפני שמגדירים יעד עלות להמרה, איך בוחרים את היעד הראשון בלי לחנוק את הקמפיין, ואיך קוראים את השבועיים הראשונים.
+- [שיפור יחס המרה באתר בלי לבנות אותו מחדש](https://growthwithmoran.com/guides/improve-conversions-without-redesign/): מה זה יחס המרה, איך מחשבים אותו נכון, ואיך משפרים אותו בלי עיצוב חדש: סדר עבודה של שבועיים שמתחיל במדידה, עובר דרך איכות התנועה וההצעה, ורק בסוף נוגע בעמוד. עם נוסחה לחישוב מה שווה לבדוק קודם.
 - [איך בניתי שני אתרי SEO פרוגרמטי מדאטה ציבורי, עם Claude ו-MCP](https://growthwithmoran.com/guides/programmatic-seo-case-study/): התהליך המלא מאחורי fccid.info ו-510kdb.com: בחירת נישה לפי נתוני חיפוש, משיכת דאטה ציבורי, תבניות שמייצרות עשרות אלפי עמודים, ואינדוקס בגוגל.
 - [איך לבדוק אם ההמרות ב-Google Ads נספרות נכון](https://growthwithmoran.com/guides/google-ads-conversions-check/): בדיקה של 15 דקות שמגלה אם גוגל לומד מלידים אמיתיים או ממספרים מנופחים: המרות ראשיות, ספירה כפולה, סטטוס התג ו-Enhanced Conversions.
 - [למה GA4 ו-Google Ads מראים מספר המרות שונה](https://growthwithmoran.com/guides/ga4-vs-google-ads-numbers/): שבע סיבות נפוצות לפער בין GA4 ל-Google Ads, איך לזהות כל אחת, ומתי הפער הוא בעיה אמיתית ומתי הוא פשוט הבדל בשיטת הספירה.

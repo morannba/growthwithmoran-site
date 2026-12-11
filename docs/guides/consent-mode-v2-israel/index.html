@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent Mode v2 בישראל: באנר עוגיות, Basic מול Advanced וגוגל אדס | Growth With Moran</title>
+<meta name="description" content="מתי Consent Mode v2 באמת חובה לאתר ישראלי, מה ההבדל בין Basic ל-Advanced, איך זה משפיע על רימרקטינג ועל ההמרות ב-Google Ads, ואיך בודקים שההטמעה עובדת.">
+<link rel="canonical" href="https://growthwithmoran.com/guides/consent-mode-v2-israel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="Consent Mode v2 בישראל: באנר עוגיות, Basic מול Advanced וגוגל אדס">
+<meta property="og:description" content="מתי Consent Mode v2 באמת חובה לאתר ישראלי, מה ההבדל בין Basic ל-Advanced, איך זה משפיע על רימרקטינג ועל ההמרות ב-Google Ads, ואיך בודקים שההטמעה עובדת.">
+<meta property="og:url" content="https://growthwithmoran.com/guides/consent-mode-v2-israel/">
+<meta property="og:site_name" content="Growth With Moran">
+<meta name="theme-color" content="#4a0638">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Consent Mode v2: מה עסק ישראלי צריך לדעת", "description": "מתי Consent Mode v2 באמת חובה לאתר ישראלי, מה ההבדל בין Basic ל-Advanced, איך זה משפיע על רימרקטינג ועל ההמרות ב-Google Ads, ואיך בודקים שההטמעה עובדת.", "inLanguage": "he", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "מורן ויזל", "url": "https://growthwithmoran.com/about/"}, "publisher": {"@type": "Organization", "name": "Growth With Moran"}, "mainEntityOfPage": "https://growthwithmoran.com/guides/consent-mode-v2-israel/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ראשי", "item": "https://growthwithmoran.com/"}, {"@type": "ListItem", "position": 2, "name": "מדריכים", "item": "https://growthwithmoran.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "GA4 ומדידה", "item": "https://growthwithmoran.com/guides/#tracking"}, {"@type": "ListItem", "position": 4, "name": "Consent Mode v2: מה עסק ישראלי צריך לדעת"}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/">Growth<span>With</span>Moran</a>
+    <nav class="menu" aria-label="ניווט ראשי">
+      <a href="/services/">שירותים</a>
+      <a href="/guides/">מדריכים</a>
+      <a href="/about/">מי אני</a>
+      <a href="/contact/">צור קשר</a>
+    </nav>
+    <a class="btn btn-sm" href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow">וואטסאפ</a>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="crumbs" aria-label="פירורי לחם"><a href="/">ראשי</a> / <a href="/guides/">מדריכים</a> / <a href="/guides/#tracking">GA4 ומדידה</a> / <span>Consent Mode v2: מה עסק ישראלי צריך לדעת</span></nav></div>
+
+<article class="wrap article">
+  <p class="eyebrow">מדידה</p>
+  <h1>Consent Mode v2: מה עסק ישראלי צריך לדעת</h1>
+  <p class="lead">מתי Consent Mode v2 באמת חובה לאתר ישראלי, מה ההבדל בין Basic ל-Advanced, איך זה משפיע על רימרקטינג ועל ההמרות ב-Google Ads, ואיך בודקים שההטמעה עובדת.</p>
+  <p class="meta">מורן ויזל · עודכן <time datetime="2026-12-11">2026-12-11</time> · 4 דקות קריאה</p>
+  <nav class="toc"><strong>בעמוד הזה</strong><ol><li><a href="#s3">ארבעת הסיגנלים</a></li><li><a href="#s5">מתי זה חובה</a></li><li><a href="#s9">Basic מול Advanced</a></li><li><a href="#s15">איך זה נראה בהטמעה</a></li><li><a href="#s22">איך בודקים שזה עובד</a></li><li><a href="#s24">הטעויות שאני רואה הכי הרבה</a></li></ol></nav>
+  <div class="prose"><p>Consent Mode הוא מנגנון של גוגל שמעביר לתגים שלה מה הגולש הסכים לו בבאנר העוגיות. התגים משנים את ההתנהגות לפי זה: אם הגולש סירב, הם לא שומרים עוגיות פרסום. הגרסה השנייה הוסיפה שני סיגנלים חדשים, וגוגל מחייבת אותם לגולשים מאזורים מסוימים.</p>
+<p>השאלה שאני שומע הכי הרבה מעסקים ישראליים: "זה רלוונטי אליי?" התשובה תלויה בשאלה מאיפה מגיעים הגולשים שלכם.</p>
+<h2 id="s3">ארבעת הסיגנלים</h2>
+<div class="table-wrap"><table><thead><tr><th>סיגנל</th><th>על מה הוא אחראי</th></tr></thead><tbody><tr><td><code>analytics_storage</code></td><td>עוגיות של אנליטיקס (GA4)</td></tr><tr><td><code>ad_storage</code></td><td>עוגיות של פרסום (Google Ads, Floodlight)</td></tr><tr><td><code>ad_user_data</code></td><td>האם מותר לשלוח לגוגל נתוני משתמש לצורכי פרסום (חדש ב-v2)</td></tr><tr><td><code>ad_personalization</code></td><td>האם מותר להשתמש בנתונים לרימרקטינג ופרסום מותאם (חדש ב-v2)</td></tr></tbody></table></div>
+<h2 id="s5">מתי זה חובה</h2>
+<p>גוגל דורשת את הסיגנלים של v2 לגולשים מהאזור הכלכלי האירופי (EEA), מבריטניה ומשווייץ. בלי הסיגנלים, לא ייבנו קהלי רימרקטינג מהגולשים האלה ותהיה פגיעה במדידת ההמרות שלהם.</p>
+<p>עבור גולשים מישראל, גוגל לא מחייבת את Consent Mode כרגע. אבל זה לא סוף השיחה:</p>
+<ul><li><strong>אתר שמשרת גם לקוחות מאירופה</strong> (תיירות, נדל"ן למשקיעים מחו"ל, ייצוא, SaaS) חייב להטמיע לפחות עבור התנועה הזו.</li><li><strong>החוק הישראלי השתנה.</strong> תיקון 13 לחוק הגנת הפרטיות נכנס לתוקף באוגוסט 2025 והרחיב מאוד את סמכויות האכיפה של הרשות להגנת הפרטיות. הוא לא אומר "תטמיעו Consent Mode", אבל הוא מקרב את הסטנדרט המקומי לאירופי. איך זה חל על באנר העוגיות שלכם זו שאלה ליועץ משפטי.</li><li><strong>הטמעה נכונה לא עולה בהמרות</strong> אם עושים אותה חכם, כמו שמוסבר בהמשך.</li></ul>
+<h2 id="s9">Basic מול Advanced</h2>
+<p>זו ההחלטה הטכנית החשובה.</p>
+<p><strong>Basic:</strong> התגים של גוגל לא נטענים בכלל עד שהגולש מסכים. אם סירב, גוגל לא יודע עליו שום דבר.</p>
+<p><strong>Advanced:</strong> התגים נטענים מיד עם ברירת מחדל "denied". כל עוד אין הסכמה, הם שולחים לגוגל פינגים בלי עוגיות ובלי מזהים. גוגל משתמש בהם כדי למדל (להעריך סטטיסטית) המרות של מי שסירב.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Basic</th><th>Advanced</th></tr></thead><tbody><tr><td>נתונים לפני הסכמה</td><td>כלום</td><td>פינגים בלי עוגיות</td></tr><tr><td>מידול המרות למסרבים</td><td>לא</td><td>כן</td></tr><tr><td>מורכבות הטמעה</td><td>נמוכה</td><td>בינונית</td></tr><tr><td>שמרני מבחינת פרטיות</td><td>יותר</td><td>פחות</td></tr></tbody></table></div>
+<p>בחשבון שמוציא סכום משמעותי על Google Ads, ההבדל במדידה יכול להיות גדול, במיוחד אם שיעור הסירוב בבאנר גבוה. ההחלטה בין השניים היא גם משפטית ולא רק שיווקית.</p>
+<h2 id="s15">איך זה נראה בהטמעה</h2>
+<p>הסדר חשוב: ברירת המחדל צריכה להיקבע <strong>לפני</strong> שכל תג של גוגל נטען. ב-Google Tag Manager עושים את זה בתג של פלטפורמת ההסכמה (CMP) עם טריגר <strong>Consent Initialization - All Pages</strong>. בהטמעה ידנית זה נראה כך:</p>
+<pre dir="ltr"><code>gtag(&#x27;consent&#x27;, &#x27;default&#x27;, {
+  ad_storage: &#x27;denied&#x27;,
+  ad_user_data: &#x27;denied&#x27;,
+  ad_personalization: &#x27;denied&#x27;,
+  analytics_storage: &#x27;denied&#x27;,
+  region: [&#x27;AT&#x27;,&#x27;BE&#x27;,&#x27;DE&#x27;,&#x27;FR&#x27;,&#x27;IT&#x27;,&#x27;NL&#x27;,&#x27;ES&#x27;,&#x27;GB&#x27;,&#x27;CH&#x27; /* ... */],
+  wait_for_update: 500
+});
+gtag(&#x27;consent&#x27;, &#x27;default&#x27;, {
+  ad_storage: &#x27;granted&#x27;,
+  ad_user_data: &#x27;granted&#x27;,
+  ad_personalization: &#x27;granted&#x27;,
+  analytics_storage: &#x27;granted&#x27;
+});</code></pre>
+<p>הבלוק הראשון חל רק על האזורים שברשימה (ברשימה האמיתית צריך את כל מדינות ה-EEA). השני הוא ברירת המחדל לשאר העולם. ככה אפשר להיות מחמירים עם גולשים מאירופה בלי לאבד מדידה על גולשים מישראל, אם זה מה שהיועץ המשפטי אישר.</p>
+<p>כשהגולש בוחר בבאנר, ה-CMP שולח עדכון:</p>
+<pre dir="ltr"><code>gtag(&#x27;consent&#x27;, &#x27;update&#x27;, {
+  ad_storage: &#x27;granted&#x27;,
+  ad_user_data: &#x27;granted&#x27;,
+  ad_personalization: &#x27;granted&#x27;,
+  analytics_storage: &#x27;granted&#x27;
+});</code></pre>
+<p>רוב פלטפורמות ההסכמה המוכרות (Cookiebot, CookieYes, Usercentrics, OneTrust ועוד) עושות את זה בעצמן ומופיעות ב-GTM כתבנית מוכנה. חשוב לוודא שהתבנית תומכת בשני הסיגנלים של v2.</p>
+<h2 id="s22">איך בודקים שזה עובד</h2>
+<ol><li><strong>Tag Assistant.</strong> פותחים Preview ב-GTM, ובכל אירוע יש לשונית <strong>Consent</strong> שמראה מה היה מצב כל סיגנל בברירת המחדל ואחרי העדכון. אם ברירת המחדל ריקה, היא נקבעה מאוחר מדי.</li><li><strong>בדיקה מאירופה.</strong> עם VPN לגרמניה, למשל, בודקים שהבאנר מופיע ושהתגים מחכים.</li><li><strong>ב-Google Ads.</strong> בעמוד ההמרות יש אבחון שמראה אם מתקבלים סיגנלי הסכמה.</li><li><strong>ב-GA4.</strong> תחת <strong>Admin</strong> ואז <strong>Data collection and modification</strong> ואז <strong>Data streams</strong>, בחלק של ההסכמה, אפשר לראות אם מגיעים סיגנלים של <code>ad_user_data</code> ו-<code>ad_personalization</code>.</li></ol>
+<h2 id="s24">הטעויות שאני רואה הכי הרבה</h2>
+<ul><li>באנר עוגיות שמופיע, אבל לא מחובר בכלל ל-Consent Mode. הוא רק קישוט.</li><li>ברירת מחדל שנקבעת אחרי שהתג של GA4 כבר נטען, כך שהסשן הראשון נמדד בלי הסכמה.</li><li>רק שני הסיגנלים הישנים, בלי <code>ad_user_data</code> ו-<code>ad_personalization</code>.</li><li>הטמעה כפולה: גם תבנית CMP ב-GTM וגם קוד ידני באתר, שדורסים זה את זה.</li></ul>
+<p>המספרים ב-GA4 וב-Google Ads לא יהיו זהים גם כשהכול תקין, וחלק מההבדל מגיע בדיוק מכאן. הסבר מלא ב<a href="/guides/ga4-vs-google-ads-numbers/">מדריך על הפער בין GA4 ל-Google Ads</a>.</p></div>
+  <aside class="svc-box"><strong>צריכים עזרה עם זה?</strong><p>הקמה ותיקון של GA4 ו-GTM: אירועים נכונים, מדידת טפסים, טלפון ווואטסאפ, Consent Mode, ובדיקה שהמספרים ב-GA4 וב-Google Ads מסתדרים.</p><a href="/services/tracking/">על שירות GA4 ומדידה</a></aside>
+  <section class="cta-box">
+  <h2>רוצים שאסתכל על החשבון שלכם?</h2>
+  <p>שיחה קצרה בוואטסאפ, בלי התחייבות. אגיד לכם מה הייתי בודק קודם ואיפה לדעתי הכסף הולך לאיבוד.</p>
+  <a class="btn" href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow">לשלוח הודעה בוואטסאפ</a>
+</section>
+  <section class="block"><h2>עוד מדריכים</h2><div class="grid"><a class="card" href="/guides/ga4-vs-google-ads-numbers/"><span class="tag">GA4</span><h3>למה GA4 ו-Google Ads מראים מספר המרות שונה</h3><p>שבע סיבות נפוצות לפער בין GA4 ל-Google Ads, איך לזהות כל אחת, ומתי הפער הוא בעיה אמיתית ומתי הוא פשוט הבדל בשיטת הספירה.</p></a><a class="card" href="/guides/enhanced-conversions-leads/"><span class="tag">Attribution</span><h3>מה זה Enhanced Conversions for Leads ואיך מפעילים אותו</h3><p>איך מלמדים את Google Ads אילו לידים הפכו ללקוחות בלי לשמור gclid: מה נאסף בטופס, איך הנתונים מוצפנים, איך מעלים את הסטטוס מה-CRM, ומה השתנה ב-2026.</p></a><a class="card" href="/guides/ga4-form-submission-event/"><span class="tag">GA4</span><h3>איך מודדים שליחת טופס ב-GA4 בלי לספור פעמיים</h3><p>למה האירוע form_submit האוטומטי של GA4 מנפח את הלידים, שלוש דרכים אמינות למדוד טופס (עמוד תודה, אירוע הצלחה, dataLayer), ואיך בודקים ב-DebugView שכל ליד נספר פעם אחת.</p></a></div></section>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="logo">Growth<span>With</span>Moran</div>
+      <p>צמיחה שמבוססת על דאטה: Google Ads, אנליטיקס, SEO ו-CRO</p>
+    </div>
+    <div>
+      <strong>שירותים</strong>
+      <a href="/services/google-ads/">Google Ads</a><a href="/services/tracking/">GA4 ומדידה</a><a href="/services/attribution/">Attribution ו-CRM</a><a href="/services/seo/">SEO</a><a href="/services/cro/">CRO</a><a href="/services/geo/">נראות ב-AI</a>
+    </div>
+    <div>
+      <strong>יצירת קשר</strong>
+      <a href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow">וואטסאפ: 054-7558358</a>
+      <a href="https://check.growthwithmoran.com">בדיקה חינמית: איך ChatGPT רואה את העסק</a>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 Growth With Moran</div>
+</footer>
+<a class="wa-float" href="https://wa.me/972547558358?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" rel="nofollow" aria-label="שליחת הודעה בוואטסאפ">
+<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>
+</a>
+</body>
+</html>

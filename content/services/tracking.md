@@ -2,7 +2,7 @@
 title: הטמעת מדידה: GA4, Google Tag Manager והמרות
 short: GA4 ומדידה
 order: 2
-seo_title: הטמעת GA4 ו-Google Tag Manager לעסקים
+seo_title: מומחה גוגל אנליטיקס: הטמעת GA4 ו-Google Tag Manager
 description: הקמה ותיקון של GA4 ו-GTM: אירועים נכונים, מדידת טפסים, טלפון ווואטסאפ, Consent Mode, ובדיקה שהמספרים ב-GA4 וב-Google Ads מסתדרים.
 cta: רוצים לדעת אם המדידה שלכם אמינה?
 ---
