@@ -60,8 +60,35 @@ def md_to_html(text):
             out.append(f"<{lst_type}>" + "".join(f"<li>{inline(i)}</li>" for i in lst) + f"</{lst_type}>")
             lst, lst_type = [], None
 
+    code, table = None, []
+
+    def flush_table():
+        nonlocal table
+        if table:
+            rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in table if not re.match(r"^\s*\|?[\s:|-]+\|?\s*$", r)]
+            head, *rest = rows
+            out.append('<div class="table-wrap"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rest) + "</tbody></table></div>")
+            table = []
+
     for raw in text.splitlines():
         line = raw.rstrip()
+        if line.startswith("```"):
+            if code is None:
+                flush(); flush_table()
+                code = []
+            else:
+                out.append('<pre dir="ltr"><code>' + html.escape("\n".join(code)) + "</code></pre>")
+                code = None
+            continue
+        if code is not None:
+            code.append(raw)
+            continue
+        if line.lstrip().startswith("|"):
+            flush()
+            table.append(line)
+            continue
+        flush_table()
         if not line.strip():
             flush()
             continue
@@ -97,6 +124,7 @@ def md_to_html(text):
             flush()
         para.append(line.strip())
     flush()
+    flush_table()
     return "\n".join(out), toc
 
 
@@ -119,7 +147,7 @@ def load(folder):
 
 
 # ---------------------------------------------------------------- layout
-CSS_VERSION = "1"
+CSS_VERSION = "2"
 FOOTER_SERVICES = ""
 
 
