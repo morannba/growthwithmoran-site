@@ -30,7 +30,6 @@ SITE = {
     "phone_display": "054-7558358",
     "email": _email_file.read_text().strip() if _email_file.exists() else "",
     "tagline": "צמיחה שמבוססת על דאטה: Google Ads, אנליטיקס, SEO ו-CRO",
-    "check_tool": "https://check.growthwithmoran.com",
 }
 
 
@@ -232,7 +231,6 @@ def page(*, path, title, description, body, schema=None, crumbs=None):
     <div>
       <strong>יצירת קשר</strong>
       {contact_links()}
-      <a href="{SITE['check_tool']}">בדיקה חינמית: איך ChatGPT רואה את העסק</a>
     </div>
   </div>
   <div class="wrap copy">© {date.today().year} Growth With Moran</div>
@@ -351,13 +349,6 @@ def build():
 <section class="wrap block">
   <div class="sec-head"><h2>מדריכים אחרונים</h2><a href="/guides/">לכל המדריכים</a></div>
   <div class="grid">{''.join(guide_card(g) for g in guides[:6])}</div>
-</section>
-<section class="wrap block tool">
-  <div>
-    <h2>בדיקה חינמית: איך ChatGPT רואה את העסק שלכם?</h2>
-    <p>יותר ויותר לקוחות שואלים את ChatGPT לפני שהם מחפשים בגוגל. הכלי בודק מה הוא אומר עליכם ומה חסר באתר.</p>
-  </div>
-  <a class="btn" href="{SITE['check_tool']}">לבדיקה החינמית</a>
 </section>
 <div class="wrap">{cta_box()}</div>
 """
