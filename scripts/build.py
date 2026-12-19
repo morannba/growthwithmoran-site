@@ -146,7 +146,7 @@ def load(folder):
 
 
 # ---------------------------------------------------------------- layout
-CSS_VERSION = "2"
+CSS_VERSION = "3"
 FOOTER_SERVICES = ""
 
 
@@ -193,11 +193,11 @@ def page(*, path, title, description, body, schema=None, crumbs=None):
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="{SITE['name']}">
-<meta name="theme-color" content="#4a0638">
+<meta name="theme-color" content="#0e0b10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={CSS_VERSION}">
 {schema_html}
 </head>
@@ -238,6 +238,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None):
 <a class="wa-float" href="{wa_link()}" rel="nofollow" aria-label="שליחת הודעה בוואטסאפ">
 <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>
 </a>
+<script>(function(){{var h=document.querySelector(".top");addEventListener("scroll",function(){{h&&h.classList.toggle("scrolled",scrollY>12)}},{{passive:true}});if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("js");var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -8% 0px"}});document.querySelectorAll(".rv").forEach(function(el){{io.observe(el)}})}})();</script>
 </body>
 </html>
 """
@@ -269,13 +270,13 @@ def read_time(words):
 
 def guide_card(g):
     return (
-        f'<a class="card" href="/guides/{g["slug"]}/"><span class="tag">{html.escape(g.get("kicker", "מדריך"))}</span>'
+        f'<a class="card rv" href="/guides/{g["slug"]}/"><span class="tag">{html.escape(g.get("kicker", "מדריך"))}</span>'
         f'<h3>{html.escape(g["title"])}</h3><p>{html.escape(g["description"])}</p></a>'
     )
 
 
 def cta_box(text="רוצים שאסתכל על החשבון שלכם?"):
-    return f"""<section class="cta-box">
+    return f"""<section class="cta-box rv">
   <h2>{html.escape(text)}</h2>
   <p>שיחה קצרה בוואטסאפ, בלי התחייבות. אגיד לכם מה הייתי בודק קודם ואיפה לדעתי הכסף הולך לאיבוד.</p>
   <a class="btn" href="{wa_link()}" rel="nofollow">לשלוח הודעה בוואטסאפ</a>
@@ -317,38 +318,92 @@ def build():
         f'<h3>{html.escape(s["title"])}</h3><p>{html.escape(s["description"])}</p></a>'
         for s in services
     )
+    case = guides_by_slug.get("programmatic-seo-case-study")
+    svc_list = "".join(
+        f'<a class="svc-row rv" href="/services/{s["slug"]}/"><span class="svc-num">{i:02d}</span>'
+        f'<span class="svc-body"><span class="svc-name">{html.escape(s["short"])}</span><span class="svc-desc">{html.escape(s["description"])}</span></span>'
+        f'<span class="svc-arrow" aria-hidden="true">←</span></a>'
+        for i, s in enumerate(services, 1)
+    )
+    tools = ["Google Ads", "GA4", "Google Tag Manager", "BigQuery", "Looker Studio", "HubSpot", "Salesforce", "Meta Ads", "Search Console", "Microsoft Clarity", "Claude", "MCP"]
+    marquee = "".join(f"<li>{t}</li>" for t in tools)
+    case_html = ""
+    if case:
+        case_html = f"""
+<section class="case">
+  <div class="wrap case-in rv">
+    <div class="case-copy">
+      <p class="eyebrow light">Case Study</p>
+      <h2>שני אתרי דאטה שנבנו מאפס, עם AI, ועלו לגוגל</h2>
+      <p>איך הפכתי מאגרי מידע ציבוריים לעשרות אלפי עמודים שגוגל מאנדקס: מחקר ביקוש דרך MCP, סקריפטים ש-Claude כתב, ואתר סטטי בלי שרת.</p>
+      <a class="btn btn-light" href="/guides/{case['slug']}/">לקריאת ה-Case Study</a>
+    </div>
+    <dl class="stats">
+      <div><dt>350K+</dt><dd>רשומות ב-fccid.info</dd></div>
+      <div><dt>70K+</dt><dd>עמודים ב-510kdb.com</dd></div>
+      <div><dt>&lt;1 דקה</dt><dd>לבנות את כל האתר מחדש</dd></div>
+      <div><dt>$0</dt><dd>אחסון חודשי ל-510kdb</dd></div>
+    </dl>
+  </div>
+</section>"""
     home = f"""
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Google Ads · GA4 · Attribution · SEO · CRO</p>
-    <h1>לדעת איזה קמפיין <em>באמת</em> מביא לקוחות, ולא רק לידים</h1>
-    <p class="lead">אני מחבר את הדאטה שכבר קיים אצלכם: Google Ads, GA4, ה-CRM והאתר, ובונה ממנו תמונה אחת. ככה מפסיקים לשלם על קליקים שלא הופכים להכנסה ומשקיעים יותר במה שעובד.</p>
-    <div class="hero-cta">
-      <a class="btn" href="{wa_link()}" rel="nofollow">שיחה קצרה בוואטסאפ</a>
-      <a class="btn btn-ghost" href="/services/">מה אני עושה</a>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Growth · Data · Performance</p>
+      <h1>לדעת איזה קמפיין <em>באמת</em> מביא לקוחות.</h1>
+      <p class="lead">אני מחבר את Google Ads, GA4, ה-CRM והאתר לתמונה אחת, כדי שכל שקל בפרסום ילך למה שמביא הכנסה, ולא רק לידים.</p>
+      <div class="hero-cta">
+        <a class="btn" href="{wa_link()}" rel="nofollow">לקבוע שיחה קצרה</a>
+        <a class="btn btn-ghost" href="#services">מה אני עושה</a>
+      </div>
     </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 360" class="flow">
+        <defs>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#c9a96e" stop-opacity=".1"/><stop offset="1" stop-color="#c9a96e"/></linearGradient>
+        </defs>
+        <g class="src">
+          <rect x="250" y="30" width="150" height="46" rx="12"/><text x="325" y="59">Google Ads</text>
+          <rect x="250" y="112" width="150" height="46" rx="12"/><text x="325" y="141">GA4</text>
+          <rect x="250" y="194" width="150" height="46" rx="12"/><text x="325" y="223">CRM</text>
+          <rect x="250" y="276" width="150" height="46" rx="12"/><text x="325" y="305">האתר</text>
+        </g>
+        <g class="lines" fill="none" stroke="url(#gl)" stroke-width="1.6">
+          <path d="M250 53 C170 53 170 180 100 180"/><path d="M250 135 C175 135 175 180 100 180"/>
+          <path d="M250 217 C175 217 175 180 100 180"/><path d="M250 299 C170 299 170 180 100 180"/>
+        </g>
+        <circle class="core" cx="66" cy="180" r="46"/>
+        <text class="core-t" x="66" y="176">הכנסה</text><text class="core-s" x="66" y="196">לפי ערוץ</text>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
     <ul class="proof">
-      <li>מעל עשור ב-Marketing, Product, Growth ו-Data</li>
-      <li>עבודה ישירה איתי, בלי מנהל לקוח באמצע</li>
-      <li>לעסקים שמשקיעים ברצינות בפרסום ממומן</li>
+      <li><strong>10+</strong> שנים ב-Marketing, Product ו-Data</li>
+      <li><strong>1:1</strong> עבודה ישירה, בלי מנהל לקוח באמצע</li>
+      <li><strong>₪</strong> לעסקים שמשקיעים ברצינות בפרסום</li>
     </ul>
   </div>
 </section>
-<section class="wrap block">
-  <h2>מה אני עושה</h2>
-  <div class="grid">{svc_cards}</div>
+<section class="marquee" aria-label="כלים שאני עובד איתם"><ul>{marquee}{marquee}</ul></section>
+<section class="wrap block" id="services">
+  <div class="sec-head rv"><p class="eyebrow">שירותים</p><h2>מה אני עושה</h2></div>
+  <div class="svc-list">{svc_list}</div>
 </section>
-<section class="wrap block steps">
-  <h2>איך זה עובד</h2>
+{case_html}
+<section class="wrap block">
+  <div class="sec-head rv"><p class="eyebrow">תהליך</p><h2>איך זה עובד</h2></div>
   <ol class="step-list">
-    <li><strong>אבחון</strong><span>מסתכלים יחד על החשבונות: מה נמדד, מה לא נמדד, ואיפה המספרים לא מסתדרים.</span></li>
-    <li><strong>תיקון מדידה</strong><span>המרות נכונות ב-Google Ads וב-GA4, חיבור ל-CRM, ומעקב אחרי ליד עד שהוא הופך ללקוח.</span></li>
-    <li><strong>אופטימיזציה</strong><span>מזיזים תקציב לקמפיינים שמביאים לקוחות, משפרים דפי נחיתה ובודקים כל שינוי במספרים.</span></li>
+    <li class="rv"><strong>אבחון</strong><span>מסתכלים יחד על החשבונות: מה נמדד, מה לא נמדד, ואיפה המספרים לא מסתדרים.</span></li>
+    <li class="rv"><strong>תיקון מדידה</strong><span>המרות נכונות ב-Google Ads וב-GA4, חיבור ל-CRM, ומעקב אחרי ליד עד שהוא הופך ללקוח.</span></li>
+    <li class="rv"><strong>אופטימיזציה</strong><span>מזיזים תקציב לקמפיינים שמביאים לקוחות, משפרים דפי נחיתה ומודדים כל שינוי.</span></li>
   </ol>
 </section>
 <section class="wrap block">
-  <div class="sec-head"><h2>מדריכים אחרונים</h2><a href="/guides/">לכל המדריכים</a></div>
-  <div class="grid">{''.join(guide_card(g) for g in guides[:6])}</div>
+  <div class="sec-head rv"><div><p class="eyebrow">ידע</p><h2>מדריכים אחרונים</h2></div><a class="more" href="/guides/">לכל המדריכים ←</a></div>
+  <div class="grid">{''.join(guide_card(g) for g in [x for x in guides if x['slug'] != 'programmatic-seo-case-study'][:6])}</div>
 </section>
 <div class="wrap">{cta_box()}</div>
 """
