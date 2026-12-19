@@ -146,7 +146,7 @@ def load(folder):
 
 
 # ---------------------------------------------------------------- layout
-CSS_VERSION = "3"
+CSS_VERSION = "4"
 FOOTER_SERVICES = ""
 
 
@@ -193,18 +193,18 @@ def page(*, path, title, description, body, schema=None, crumbs=None):
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="{SITE['name']}">
-<meta name="theme-color" content="#0e0b10">
+<meta name="theme-color" content="#ffd23f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={CSS_VERSION}">
 {schema_html}
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="/">Growth<span>With</span>Moran</a>
+    <a class="logo" href="/"><i class="mk" aria-hidden="true"></i>Growth With Moran</a>
     <nav class="menu" aria-label="ניווט ראשי">
       <a href="/services/">שירותים</a>
       <a href="/guides/">מדריכים</a>
@@ -221,7 +221,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None):
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <div class="logo">Growth<span>With</span>Moran</div>
+      <div class="logo"><i class="mk" aria-hidden="true"></i>Growth With Moran</div>
       <p>{SITE['tagline']}</p>
     </div>
     <div>
@@ -360,22 +360,24 @@ def build():
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 420 360" class="flow">
-        <defs>
-          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#c9a96e" stop-opacity=".1"/><stop offset="1" stop-color="#c9a96e"/></linearGradient>
-        </defs>
-        <g class="src">
-          <rect x="250" y="30" width="150" height="46" rx="12"/><text x="325" y="59">Google Ads</text>
-          <rect x="250" y="112" width="150" height="46" rx="12"/><text x="325" y="141">GA4</text>
-          <rect x="250" y="194" width="150" height="46" rx="12"/><text x="325" y="223">CRM</text>
-          <rect x="250" y="276" width="150" height="46" rx="12"/><text x="325" y="305">האתר</text>
+      <svg viewBox="0 0 420 360" class="flow" role="img" aria-label="מקורות דאטה זורמים לאחסון אחד ומשם לדוח">
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#141414">
+          <rect x="0" y="16" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="42" text-anchor="middle">Google Ads</text>
+          <rect x="0" y="80" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="106" text-anchor="middle">GA4</text>
+          <rect x="0" y="144" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="170" text-anchor="middle">Search Console</text>
+          <rect x="0" y="208" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="234" text-anchor="middle">CRM</text>
+          <rect x="0" y="272" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="298" text-anchor="middle">Meta</text>
         </g>
-        <g class="lines" fill="none" stroke="url(#gl)" stroke-width="1.6">
-          <path d="M250 53 C170 53 170 180 100 180"/><path d="M250 135 C175 135 175 180 100 180"/>
-          <path d="M250 217 C175 217 175 180 100 180"/><path d="M250 299 C170 299 170 180 100 180"/>
+        <g fill="none" stroke="#141414" stroke-width="2" stroke-dasharray="5 5">
+          <path d="M120 37 C170 37 160 170 200 170"/><path d="M120 101 C170 101 170 170 200 170"/><path d="M120 165 L200 170"/><path d="M120 229 C170 229 170 170 200 170"/><path d="M120 293 C170 293 170 170 200 170"/>
         </g>
-        <circle class="core" cx="66" cy="180" r="46"/>
-        <text class="core-t" x="66" y="176">הכנסה</text><text class="core-s" x="66" y="196">לפי ערוץ</text>
+        <rect x="200" y="132" width="120" height="76" fill="#ffd23f" stroke="#141414" stroke-width="3"/>
+        <text x="260" y="162" text-anchor="middle" font-family="Secular One, sans-serif" font-size="18" fill="#141414">מחסן דאטה</text>
+        <text x="260" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141414">מקור אמת אחד</text>
+        <path d="M320 170 L356 170" stroke="#141414" stroke-width="2.5"/>
+        <rect x="358" y="140" width="60" height="60" fill="#141414"/>
+        <text x="388" y="178" text-anchor="middle" font-family="Secular One, sans-serif" font-size="22" fill="#ffd23f">₪</text>
+        <text x="260" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5a5a">הכנסה לפי ערוץ</text>
       </svg>
     </div>
   </div>
