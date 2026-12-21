@@ -157,7 +157,7 @@ def contact_links():
     return links
 
 
-def page(*, path, title, description, body, schema=None, crumbs=None):
+def page(*, path, title, description, body, schema=None, crumbs=None, extra_head=""):
     canonical = SITE["url"] + path
     crumbs_html = ""
     if crumbs:
@@ -199,7 +199,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={CSS_VERSION}">
-{schema_html}
+{schema_html}{extra_head}
 </head>
 <body>
 <header class="top">
@@ -502,6 +502,11 @@ def build():
         urls.append((path, today))
 
     # ---- redirects from old SITE123 URLs
+    # ---- Google Ads landing page (noindex, not in sitemap)
+    import leads_page
+    write(leads_page.PATH, page(path=leads_page.PATH, title=leads_page.TITLE, description=leads_page.DESCRIPTION,
+                                body=leads_page.body(wa_link), extra_head=leads_page.EXTRA_HEAD))
+
     redirect("/מי-אני/", "/about/")
     redirect("/צרו-קשר/", "/contact/")
 
