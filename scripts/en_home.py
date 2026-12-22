@@ -18,7 +18,7 @@ SERVICES_EN = [
 def body(wa_link):
     wa = wa_link("Hi Moran, I came from the website and would like to hear more")
     svc_rows = "".join(
-        f'<a class="svc-row rv" href="/services/"><span class="svc-num">{i:02d}</span>'
+        f'<a class="svc-row rv" href="/en/services/"><span class="svc-num">{i:02d}</span>'
         f'<span class="svc-body"><span class="svc-name">{html.escape(short)}</span>'
         f'<span class="svc-desc">{html.escape(desc)}</span></span>'
         f'<span class="svc-arrow" aria-hidden="true">→</span></a>'
@@ -56,7 +56,7 @@ def body(wa_link):
         <text x="260" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141414">one source</text>
         <path d="M320 170 L356 170" stroke="#141414" stroke-width="2.5"/>
         <rect x="358" y="140" width="60" height="60" fill="#141414"/>
-        <text x="388" y="178" text-anchor="middle" font-family="Secular One, sans-serif" font-size="22" fill="#ffd23f">₪</text>
+        <text x="388" y="178" text-anchor="middle" font-family="Secular One, sans-serif" font-size="22" fill="#ffd23f">$</text>
         <text x="260" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5a5a">revenue by channel</text>
       </svg>
     </div>
@@ -64,7 +64,7 @@ def body(wa_link):
   <div class="wrap">
     <ul class="proof">
       <li><strong>10+</strong> years across marketing, product and data</li>
-      <li><strong>₪3,000+</strong> monthly ad budget, where working together makes sense</li>
+      <li><strong>$1,000+</strong> monthly ad budget, where working together makes sense</li>
     </ul>
   </div>
 </section>

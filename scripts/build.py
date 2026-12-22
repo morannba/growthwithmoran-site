@@ -168,11 +168,11 @@ LABELS = {
     "he": {"dir": "rtl", "locale": "he_IL", "nav": "ניווט ראשי", "services": "שירותים", "guides": "מדריכים", "about": "מי אני",
            "contact": "צור קשר", "contact_h": "יצירת קשר", "wa": "וואטסאפ", "wa_text": "היי מורן, הגעתי מהאתר ואשמח לשמוע פרטים",
            "p_services": "/services/", "p_guides": "/guides/", "p_about": "/about/", "p_contact": "/contact/",
-           "alt_home": "/en/", "alt_lang": "en", "alt_name": "EN"},
+           "alt_home": "/en/", "alt_lang": "en", "alt_name": "EN", "guides_link": '<a href="/guides/">מדריכים</a>', "home": "ראשי", "home_href": "/"},
     "en": {"dir": "ltr", "locale": "en_US", "nav": "Main navigation", "services": "Services", "guides": "Guides", "about": "About",
            "contact": "Contact", "contact_h": "Get in touch", "wa": "WhatsApp", "wa_text": "Hi Moran, I came from the website and would like to hear more",
-           "p_services": "/services/", "p_guides": "/guides/", "p_about": "/about/", "p_contact": "/contact/",
-           "alt_home": "/", "alt_lang": "he", "alt_name": "עברית"},
+           "p_services": "/en/services/", "p_about": "/en/about/", "p_contact": "/en/contact/",
+           "alt_home": "/", "alt_lang": "he", "alt_name": "עברית", "guides_link": "", "footer_services": "", "home": "Home", "home_href": "/en/"},
 }
 FOOTER_SERVICES = ""
 
@@ -189,14 +189,14 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
     T = LABELS[lang]
     crumbs_html = ""
     if crumbs:
-        parts = ['<a href="/">ראשי</a>'] + [
+        parts = [f'<a href="{T["home_href"]}">{T["home"]}</a>'] + [
             (f'<a href="{u}">{html.escape(t)}</a>' if u else f"<span>{html.escape(t)}</span>") for t, u in crumbs
         ]
         crumbs_html = '<nav class="crumbs" aria-label="פירורי לחם">' + " / ".join(parts) + "</nav>"
         bl = {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ראשי", "item": SITE["url"] + "/"}]
+            "itemListElement": [{"@type": "ListItem", "position": 1, "name": T["home"], "item": SITE["url"] + T["home_href"]}]
             + [
                 {"@type": "ListItem", "position": i + 2, "name": t, **({"item": SITE["url"] + u} if u else {})}
                 for i, (t, u) in enumerate(crumbs)
@@ -236,7 +236,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
     <a class="logo" href="/"><i class="mk" aria-hidden="true"></i>Growth With Moran</a>
     <nav class="menu" aria-label="{T['nav']}">
       <a href="{T['p_services']}">{T['services']}</a>
-      <a href="{T['p_guides']}">{T['guides']}</a>
+      {T['guides_link']}
       <a href="{T['p_about']}">{T['about']}</a>
       <a href="{T['p_contact']}">{T['contact']}</a>
     </nav>
@@ -256,7 +256,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
     </div>
     <div>
       <strong>{T['services']}</strong>
-      {FOOTER_SERVICES if lang == 'he' else ''}
+      {FOOTER_SERVICES if lang == 'he' else T['footer_services']}
     </div>
     <div>
       <strong>{T['contact_h']}</strong>
@@ -448,6 +448,9 @@ def build():
                        description="Google Ads management, GA4 and GTM tracking, attribution and CRM, SEO and conversion optimization. Know which campaign actually brings in customers.",
                        body=en_home.body(wa_link), schema=[org]))
     urls.append(("/en/", today))
+    import en_pages
+    en_pages.build(page=page, write=write, md_to_html=md_to_html, labels_en=LABELS["en"], urls=urls, today=today,
+                   wa_link=wa_link, site=SITE, org_schema=org)
     urls.append(("/", today))
 
     # ---- services
