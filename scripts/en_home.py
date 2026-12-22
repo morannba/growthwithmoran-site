@@ -33,7 +33,7 @@ def body(wa_link):
     <div class="hero-copy">
       <p class="eyebrow">Growth · Data · Performance</p>
       <h1>Know which campaign <em>actually</em> brings in customers.</h1>
-      <p class="lead">I connect Google Ads, GA4, your CRM and your website into one picture, so every shekel of ad spend goes to what makes money, not just leads.</p>
+      <p class="lead">I connect Google Ads, GA4, your CRM and your website into one picture, so every dollar of ad spend goes to what makes money, not just leads.</p>
       <div class="hero-cta">
         <a class="btn" href="{wa}" rel="nofollow">Book a short call</a>
         <a class="btn btn-ghost" href="#services">What I do</a>
@@ -77,14 +77,11 @@ def body(wa_link):
   <div class="wrap case-in rv">
     <div class="case-copy">
       <p class="eyebrow light">Case study</p>
-      <h2>Two data sites built from scratch with AI, both ranking on Google</h2>
-      <p>How I turned public datasets into tens of thousands of pages that Google indexes: demand research through MCP, scripts Claude wrote, and a static site with no server.</p>
+      <h2>A data site on Google: public data, tens of thousands of pages</h2>
+      <p>How a public data set becomes thousands of pages that Google indexes: demand research, templates and indexing in waves. fccid.info is a client site I do SEO for.</p>
     </div>
     <dl class="stats">
       <div><dt>350K+</dt><dd>records on fccid.info</dd></div>
-      <div><dt>70K+</dt><dd>pages on 510kdb.com</dd></div>
-      <div><dt>&lt;1 min</dt><dd>to rebuild the whole site</dd></div>
-      <div><dt>$0</dt><dd>monthly hosting for 510kdb</dd></div>
     </dl>
   </div>
 </section>

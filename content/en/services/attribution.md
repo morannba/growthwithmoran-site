@@ -16,4 +16,4 @@ Leads come from Google, Facebook, organic search and referrals. Sales happen in 
 
 ## Systems I work with
 
-HubSpot, Salesforce, Monday, Pipedrive, Zoho and common Israeli CRMs. Where there is no convenient API, I work with file exports or with Make and Zapier.
+HubSpot, Salesforce, Monday, Pipedrive, Zoho and other common CRMs. Where there is no convenient API, I work with file exports or with Make and Zapier.

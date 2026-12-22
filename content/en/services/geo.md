@@ -6,7 +6,7 @@ seo_title: LLM visibility: how AI models describe your business
 description: Buyers ask AI models like ChatGPT, Gemini and Perplexity before they search. We check what they say about your business and improve your site and content so you appear in the answers.
 cta: Want to know what AI models say about your business today?
 ---
-When someone asks ChatGPT "which accountant is recommended in Haifa" or "which CRM suits a small business", the answer is based on what the model finds and understands about the businesses in that field. If your site does not say clearly what you do, for whom and where, it is hard for the model to recommend you.
+When someone asks ChatGPT "which accountant is recommended for a small business" or "which CRM suits a small business", the answer is based on what the model finds and understands about the businesses in that field. If your site does not say clearly what you do, for whom and where, it is hard for the model to recommend you.
 
 ## What I do
 

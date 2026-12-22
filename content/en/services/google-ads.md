@@ -18,7 +18,7 @@ Most accounts I open look fine from the outside: there are conversions, a cost p
 
 ## Who this is for
 
-Businesses that already spend a few thousand shekels a month and feel the numbers in Google do not match what sales sees. If you have not started advertising yet, it is usually better to set up correct measurement from day one.
+Businesses that already spend a few thousand dollars a month and feel the numbers in Google do not match what sales sees. If you have not started advertising yet, it is usually better to set up correct measurement from day one.
 
 ## How we start
 
