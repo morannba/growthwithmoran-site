@@ -146,7 +146,7 @@ def load(folder):
 
 
 # ---------------------------------------------------------------- layout
-CSS_VERSION = "4"
+CSS_VERSION = "5"
 
 # Google tag on every page. AW-979361646 is the Google Ads tag; in Google it also
 # sends to the GA4 property "growth with moran" (the /leads/ page has been reporting
@@ -402,8 +402,7 @@ def build():
   <div class="wrap">
     <ul class="proof">
       <li><strong>10+</strong> שנים ב-Marketing, Product ו-Data</li>
-      <li><strong>1:1</strong> עבודה ישירה, בלי מנהל לקוח באמצע</li>
-      <li><strong>₪</strong> לעסקים שמשקיעים ברצינות בפרסום</li>
+      <li><strong>₪3,000+</strong> תקציב פרסום חודשי שממנו מתאים לעבוד יחד</li>
     </ul>
   </div>
 </section>
