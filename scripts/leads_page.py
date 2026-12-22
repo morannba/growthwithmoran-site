@@ -2,6 +2,7 @@
 
 Form posts to Web3Forms (delivers to moran's Gmail) and fires the Google Ads
 "Submit lead form" conversion (with enhanced-conversion user data) on success.
+The Google tag and the WhatsApp click event are loaded on every page by build.py.
 """
 import html
 
@@ -14,8 +15,6 @@ TITLE = "מביאים לעסק שלכם לידים מגוגל"
 DESCRIPTION = "ניהול קמפיינים בגוגל, דף נחיתה ומדידה עד המכירה, בניהול חודשי. לעסקים שמשקיעים ₪3,000 ומעלה בחודש בפרסום."
 
 EXTRA_HEAD = f"""<meta name="robots" content="noindex">
-<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{ADS_ID}',{{allow_enhanced_conversions:true}});</script>
 <style>
 .lp-hero{{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;padding-top:48px;padding-bottom:24px}}
 .lp-hero h1{{font-size:clamp(34px,5vw,54px);margin:0 0 16px}}
@@ -59,7 +58,6 @@ f.innerHTML='<h2>תודה, קיבלתי!</h2><p>'+(fit?'אחזור אליכם ע
 try{gtag('set','user_data',{email:d.email,phone_number:(d.phone||'').replace(/^0/,'+972').replace(/[^+\\d]/g,'')});gtag('event','conversion',{send_to:'""" + ADS_LEAD_SEND_TO + """',value:fit?1000:50,currency:'ILS'});gtag('event','generate_lead',{lead_budget:d.budget})}catch(e){}
 }else{m.textContent=j.message||'משהו השתבש, אפשר לנסות שוב או לשלוח וואטסאפ';b.disabled=false}})
 .catch(function(){m.textContent='בעיית רשת, אפשר לנסות שוב';b.disabled=false});return false};
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname})}catch(x){}}});
 </script>"""
 
 FORM = """<form class="lp-form" id="form" onsubmit="return gwmLead(this)">
