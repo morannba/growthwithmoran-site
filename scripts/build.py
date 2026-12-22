@@ -163,6 +163,17 @@ WA_CLICK_JS = (
     "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"]');"
     "if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname,link_location:a.className||'link'})}catch(x){}}});"
 )
+HREFLANG_HE = '<link rel="alternate" hreflang="he" href="https://growthwithmoran.com/"><link rel="alternate" hreflang="en" href="https://growthwithmoran.com/en/">'
+LABELS = {
+    "he": {"dir": "rtl", "locale": "he_IL", "nav": "ניווט ראשי", "services": "שירותים", "guides": "מדריכים", "about": "מי אני",
+           "contact": "צור קשר", "contact_h": "יצירת קשר", "wa": "וואטסאפ", "wa_text": "היי מורן, הגעתי מהאתר ואשמח לשמוע פרטים",
+           "p_services": "/services/", "p_guides": "/guides/", "p_about": "/about/", "p_contact": "/contact/",
+           "alt_home": "/en/", "alt_lang": "en", "alt_name": "EN"},
+    "en": {"dir": "ltr", "locale": "en_US", "nav": "Main navigation", "services": "Services", "guides": "Guides", "about": "About",
+           "contact": "Contact", "contact_h": "Get in touch", "wa": "WhatsApp", "wa_text": "Hi Moran, I came from the website and would like to hear more",
+           "p_services": "/services/", "p_guides": "/guides/", "p_about": "/about/", "p_contact": "/contact/",
+           "alt_home": "/", "alt_lang": "he", "alt_name": "עברית"},
+}
 FOOTER_SERVICES = ""
 
 
@@ -173,8 +184,9 @@ def contact_links():
     return links
 
 
-def page(*, path, title, description, body, schema=None, crumbs=None, extra_head=""):
+def page(*, path, title, description, body, schema=None, crumbs=None, extra_head="", lang="he"):
     canonical = SITE["url"] + path
+    T = LABELS[lang]
     crumbs_html = ""
     if crumbs:
         parts = ['<a href="/">ראשי</a>'] + [
@@ -196,7 +208,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
     )
     full_title = title if SITE["name"] in title else f"{title} | {SITE['name']}"
     return f"""<!doctype html>
-<html lang="he" dir="rtl">
+<html lang="{lang}" dir="{T['dir']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,7 +216,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="he_IL">
+<meta property="og:locale" content="{T['locale']}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
@@ -222,13 +234,14 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="/"><i class="mk" aria-hidden="true"></i>Growth With Moran</a>
-    <nav class="menu" aria-label="ניווט ראשי">
-      <a href="/services/">שירותים</a>
-      <a href="/guides/">מדריכים</a>
-      <a href="/about/">מי אני</a>
-      <a href="/contact/">צור קשר</a>
+    <nav class="menu" aria-label="{T['nav']}">
+      <a href="{T['p_services']}">{T['services']}</a>
+      <a href="{T['p_guides']}">{T['guides']}</a>
+      <a href="{T['p_about']}">{T['about']}</a>
+      <a href="{T['p_contact']}">{T['contact']}</a>
     </nav>
-    <a class="btn btn-sm" href="{wa_link()}" rel="nofollow">וואטסאפ</a>
+    <a class="btn btn-sm" href="{wa_link(T['wa_text'])}" rel="nofollow">{T['wa']}</a>
+    <a class="lang" href="{T['alt_home']}" hreflang="{T['alt_lang']}">{T['alt_name']}</a>
   </div>
 </header>
 <main>
@@ -242,11 +255,11 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
       <p>{SITE['tagline']}</p>
     </div>
     <div>
-      <strong>שירותים</strong>
-      {FOOTER_SERVICES}
+      <strong>{T['services']}</strong>
+      {FOOTER_SERVICES if lang == 'he' else ''}
     </div>
     <div>
-      <strong>יצירת קשר</strong>
+      <strong>{T['contact_h']}</strong>
       {contact_links()}
     </div>
   </div>
@@ -426,9 +439,15 @@ def build():
 </section>
 <div class="wrap">{cta_box()}</div>
 """
-    write("/", page(path="/", title=f"{SITE['name']} | ניהול Google Ads, אנליטיקס ו-SEO לעסקים",
+    write("/", page(path="/", extra_head=HREFLANG_HE, title=f"{SITE['name']} | ניהול Google Ads, אנליטיקס ו-SEO לעסקים",
                     description="ייעוץ וניהול Google Ads, הטמעת GA4 ו-GTM, Attribution, SEO ו-CRO לעסקים שמשקיעים בפרסום. לדעת איזה קמפיין מביא לקוחות ולא רק לידים.",
                     body=home, schema=[org]))
+    import en_home
+    write("/en/", page(path="/en/", lang="en", extra_head=HREFLANG_HE,
+                       title=f"{SITE['name']} | Google Ads, analytics and SEO for businesses",
+                       description="Google Ads management, GA4 and GTM tracking, attribution and CRM, SEO and conversion optimization. Know which campaign actually brings in customers.",
+                       body=en_home.body(wa_link), schema=[org]))
+    urls.append(("/en/", today))
     urls.append(("/", today))
 
     # ---- services
