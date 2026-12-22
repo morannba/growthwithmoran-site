@@ -146,7 +146,7 @@ def load(folder):
 
 
 # ---------------------------------------------------------------- layout
-CSS_VERSION = "5"
+CSS_VERSION = "6"
 
 # Google tag on every page. AW-979361646 is the Google Ads tag; in Google it also
 # sends to the GA4 property "growth with moran" (the /leads/ page has been reporting

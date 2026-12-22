@@ -240,3 +240,10 @@ h1{letter-spacing:-.02em;line-height:1.02}
 .foot a{color:var(--gold)}
 .wa-float{background:var(--gold);border:2px solid var(--ink)}
 @media (max-width:760px){.hero{padding:40px 0 36px}.block{padding:64px 0}.hero-visual{box-shadow:5px 5px 0 var(--gold)}}
+
+/* ---- section heads: stacked, aligned to the start edge (right in Hebrew, left in English) ---- */
+.sec-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px}
+.sec-head .eyebrow{direction:inherit;text-align:start}
+.eyebrow{direction:inherit;text-align:start}
+.eyebrow::before{display:none}
+.sec-head .more{margin-top:6px}
