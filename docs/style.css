@@ -205,7 +205,7 @@ h1{letter-spacing:-.02em;line-height:1.02}
 .hero{padding:64px 0 56px}
 .hero-glow{display:none}
 .hero h1{font-size:clamp(46px,7.2vw,96px);max-width:12ch}
-.hero h1 em{font-style:normal;background:var(--gold);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--gold) 60%,var(--gold) 92%,transparent 92%);padding:0 .08em}
 .lead{font-size:clamp(19px,1.8vw,22px);color:#2b2b2b}
 .hero-visual{border:2px solid var(--ink);border-radius:18px;background:var(--surface);padding:18px;box-shadow:8px 8px 0 var(--gold)}
 .proof{border-top:2px solid var(--ink)}
@@ -240,3 +240,10 @@ h1{letter-spacing:-.02em;line-height:1.02}
 .foot a{color:var(--gold)}
 .wa-float{background:var(--gold);border:2px solid var(--ink)}
 @media (max-width:760px){.hero{padding:40px 0 36px}.block{padding:64px 0}.hero-visual{box-shadow:5px 5px 0 var(--gold)}}
+
+/* ---- section heads: stacked, aligned to the start edge (right in Hebrew, left in English) ---- */
+.sec-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px}
+.sec-head .eyebrow{direction:inherit;text-align:start}
+.eyebrow{direction:inherit;text-align:start}
+.eyebrow::before{display:none}
+.sec-head .more{margin-top:6px}
