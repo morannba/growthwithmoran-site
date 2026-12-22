@@ -8,7 +8,7 @@
 - [Attribution וחיבור ה-CRM לקמפיינים](https://growthwithmoran.com/services/attribution/): לדעת איזה ערוץ מביא לקוחות ולא רק לידים: שמירת מקור הליד ב-CRM, העברת מכירות חזרה ל-Google Ads ו-Meta, ודוח אחד שמחבר שיווק להכנסה.
 - [קידום אורגני (SEO) שמבוסס על כוונת חיפוש](https://growthwithmoran.com/services/seo/): SEO טכני ותוכן לונג טייל: תיקון בעיות סריקה ואינדוקס, מבנה אתר נכון, ועמודים שעונים על שאלות ספציפיות של לקוחות עם כוונת קנייה.
 - [אופטימיזציה להמרות (CRO) ודפי נחיתה](https://growthwithmoran.com/services/cro/): למצוא איפה אנשים נוטשים ולמה: ניתוח משפך, הקלטות גלישה, טפסים ודפי נחיתה, ובדיקה של כל שינוי במספרים במקום לפי תחושה.
-- [SEO פרוגרמטי: אלפי עמודים שנבנים מדאטה אמיתי](https://growthwithmoran.com/services/pseo/): אלפי עמודים שנבנים מדאטה אמיתי, בגלים מבוקרים כדי שגוגל לא יסמן אותם כספאם. מקרה הבוחן של fccid.info ו-510kdb הוא ההוכחה.
+- [SEO פרוגרמטי: אלפי עמודים שנבנים מדאטה אמיתי](https://growthwithmoran.com/services/pseo/): אלפי עמודים שנבנים מדאטה אמיתי, בגלים מבוקרים כדי שגוגל לא יסמן אותם כספאם. מקרה הבוחן של fccid.info הוא ההוכחה.
 - [נראות ב-LLM: ChatGPT, Gemini ו-Perplexity (GEO)](https://growthwithmoran.com/services/geo/): יותר לקוחות שואלים מודלי AI כמו ChatGPT, Gemini ו-Perplexity לפני שהם מחפשים בגוגל. בודקים מה הם אומרים על העסק שלכם, ומשפרים את האתר והתוכן כדי שתופיעו בתשובות.
 
 ## מדריכים
@@ -21,7 +21,7 @@
 - [גוגל אדס לא מביא לידים: רשימת בדיקה לפני שמוותרים](https://growthwithmoran.com/guides/google-ads-no-leads-checklist/): הקמפיין רץ, הכסף יורד, ולידים כמעט אין. שבעה דברים לבדוק לפי הסדר, מהמדידה ועד המכירות, עם המקום המדויק בממשק לכל בדיקה וסימנים שמראים איפה הבעיה.
 - [מתי לעבור ל-Target CPA ומתי זה מוקדם מדי](https://growthwithmoran.com/guides/google-ads-target-cpa-when/): ארבעה תנאים שצריכים להתקיים לפני שמגדירים יעד עלות להמרה, איך בוחרים את היעד הראשון בלי לחנוק את הקמפיין, ואיך קוראים את השבועיים הראשונים.
 - [שיפור יחס המרה באתר בלי לבנות אותו מחדש](https://growthwithmoran.com/guides/improve-conversions-without-redesign/): מה זה יחס המרה, איך מחשבים אותו נכון, ואיך משפרים אותו בלי עיצוב חדש: סדר עבודה של שבועיים שמתחיל במדידה, עובר דרך איכות התנועה וההצעה, ורק בסוף נוגע בעמוד. עם נוסחה לחישוב מה שווה לבדוק קודם.
-- [איך בניתי שני אתרי SEO פרוגרמטי מדאטה ציבורי, עם Claude ו-MCP](https://growthwithmoran.com/guides/programmatic-seo-case-study/): התהליך המלא מאחורי fccid.info ו-510kdb.com: בחירת נישה לפי נתוני חיפוש, משיכת דאטה ציבורי, תבניות שמייצרות עשרות אלפי עמודים, ואינדוקס בגוגל.
+- [איך מלווים אתר SEO פרוגרמטי מדאטה ציבורי: מקרה בוחן fccid.info](https://growthwithmoran.com/guides/programmatic-seo-case-study/): התהליך מאחורי fccid.info: בחירת נישה לפי נתוני חיפוש, מאגר ציבורי שהפך לעשרות אלפי עמודים, ואינדוקס בגוגל. fccid.info הוא אתר של לקוח שאני מלווה ב-SEO.
 - [איך לבדוק אם ההמרות ב-Google Ads נספרות נכון](https://growthwithmoran.com/guides/google-ads-conversions-check/): בדיקה של 15 דקות שמגלה אם גוגל לומד מלידים אמיתיים או ממספרים מנופחים: המרות ראשיות, ספירה כפולה, סטטוס התג ו-Enhanced Conversions.
 - [למה GA4 ו-Google Ads מראים מספר המרות שונה](https://growthwithmoran.com/guides/ga4-vs-google-ads-numbers/): שבע סיבות נפוצות לפער בין GA4 ל-Google Ads, איך לזהות כל אחת, ומתי הפער הוא בעיה אמיתית ומתי הוא פשוט הבדל בשיטת הספירה.
 - [איך מלמדים את Google Ads אילו לידים הפכו ללקוחות](https://growthwithmoran.com/guides/offline-conversions-crm/): Offline Conversions בפשטות: שומרים את ה-gclid עם הליד ב-CRM, ומעבירים לגוגל מי סגר עסקה ובאיזה סכום, כדי שהקמפיינים יחפשו עוד לקוחות כאלה.
