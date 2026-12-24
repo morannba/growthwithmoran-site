@@ -5,14 +5,21 @@ Form posts to Web3Forms (delivers to moran's Gmail) and fires the Google Ads
 The Google tag and the WhatsApp click event are loaded on every page by build.py.
 """
 import html
+import json
 
 WEB3FORMS_KEY = "4787cd2e-e46f-48c2-aabe-cf38d67b1ad3"  # public by design (Web3Forms)
 ADS_ID = "AW-979361646"
 ADS_LEAD_SEND_TO = "AW-979361646/dqECCN6cjfEaEO6-_9ID"
 
 PATH = "/leads/"
-TITLE = "מביאים לעסק שלכם לידים מגוגל"
-DESCRIPTION = "ניהול קמפיינים בגוגל, דף נחיתה ומדידה עד המכירה, בניהול חודשי. לעסקים שמשקיעים ₪3,000 ומעלה בחודש בפרסום."
+# H1 matches the ad group the click came from (?g=...); default covers the main keyword.
+H1 = "ניהול קמפיינים בגוגל שמביא לידים, לא רק קליקים"
+H1_BY_GROUP = {
+    "ppc": "קידום ממומן בגוגל שמביא לידים, לא רק קליקים",
+    "expert": "מומחה גוגל אדס שמביא לכם לידים, לא רק קליקים",
+}
+TITLE = "ניהול קמפיינים בגוגל: קידום ממומן שמביא לידים"
+DESCRIPTION = "ניהול קמפיינים בגוגל וקידום ממומן: קמפיין, דף נחיתה ומדידה עד המכירה, בניהול חודשי. לעסקים שמשקיעים ₪3,000 ומעלה בחודש בפרסום."
 
 EXTRA_HEAD = f"""<meta name="robots" content="noindex">
 <style>
@@ -90,19 +97,22 @@ FORM = """<form class="lp-form" id="form" onsubmit="return gwmLead(this)">
 </form>"""
 
 
+H1_JS = "<script>(function(){var m=" + json.dumps(H1_BY_GROUP, ensure_ascii=False) + ",g=new URLSearchParams(location.search).get('g');if(g&&m[g])document.getElementById('lp-h1').textContent=m[g]})()</script>"
+
 def body(wa_link):
     wa = html.escape(wa_link("היי מורן, הגעתי מגוגל ואשמח לשמוע על קמפיין לידים"))
     return f"""
 <section class="wrap lp-hero">
   <div>
-    <p class="eyebrow">ניהול קמפיינים בגוגל</p>
-    <h1>{TITLE}</h1>
-    <p class="lead">קמפיין, דף נחיתה ומדידה עד המכירה, בניהול חודשי. לא דוח קליקים, אלא לידים שאפשר לעבוד איתם.</p>
+    <p class="eyebrow">ניהול קמפיינים ממומנים · מומחה גוגל אדס</p>
+    <h1 id="lp-h1">{H1}</h1>
+    {H1_JS}
+    <p class="lead">ניהול קמפיינים ממומנים בגוגל אדס: קמפיין חיפוש, דף נחיתה ומדידה עד המכירה, בניהול חודשי של מומחה גוגל אדס עצמאי. לא דוח קליקים, אלא לידים שאפשר לעבוד איתם.</p>
     <ul class="lp-points">
-      <li>קמפיין חיפוש בגוגל על הביטויים שהלקוחות שלכם באמת מחפשים</li>
+      <li>קמפיין קידום ממומן בגוגל על הביטויים שהלקוחות שלכם באמת מחפשים</li>
       <li>דף נחיתה שבנוי להמיר, עם טופס שמסנן פניות לא רלוונטיות</li>
       <li>מעקב מכל קליק ועד ליד ומכירה, ודוח שקוף כל שבוע</li>
-      <li>איש קשר אחד שעושה את העבודה, בלי סוכנות באמצע</li>
+      <li>מנהל הקמפיינים הוא גם מי שמדבר איתכם, בלי חברת PPC באמצע</li>
     </ul>
   </div>
   {FORM}
@@ -114,7 +124,7 @@ def body(wa_link):
 </section>
 
 <section class="wrap block">
-  <h2>איך זה עובד</h2>
+  <h2>איך עובד קידום ממומן בגוגל</h2>
   <div class="lp-steps">
     <div><b>1</b><h3>בונים</h3><p>מחקר ביטויים, קמפיין חיפוש ודף נחיתה שמותאם לשירות שלכם.</p></div>
     <div><b>2</b><h3>מודדים</h3><p>מעקב המרות נכון בגוגל אדס וב-GA4, וחיבור של כל ליד למקור שלו.</p></div>
@@ -123,7 +133,7 @@ def body(wa_link):
 </section>
 
 <section class="wrap block">
-  <h2>מה מקבלים כל חודש</h2>
+  <h2>מה כולל ניהול הקמפיינים בגוגל כל חודש</h2>
   <ul class="lp-points">
     <li>ניהול שוטף של קמפיינים בגוגל אדס</li>
     <li>דף נחיתה ועדכונים שלו לפי מה שהנתונים מראים</li>
@@ -147,9 +157,10 @@ def body(wa_link):
 
 <section class="wrap block lp-faq">
   <h2>שאלות נפוצות</h2>
-  <details><summary>כמה זה עולה?</summary><p>דמי ניהול חודשיים קבועים, בנפרד מתקציב המדיה שמשולם ישירות לגוגל. המחיר תלוי בהיקף, ונסגור אותו בשיחת ההתאמה.</p></details>
+  <details><summary>כמה עולה ניהול קמפיינים בגוגל?</summary><p>ניהול קמפיינים בגוגל עולה דמי ניהול חודשיים קבועים, בנפרד מתקציב המדיה שמשולם ישירות לגוגל. המחיר תלוי בהיקף, ונסגור אותו בשיחת ההתאמה.</p></details>
   <details><summary>תוך כמה זמן מגיעים לידים?</summary><p>בדרך כלל הקמפיין עולה תוך שבוע. לידים ראשונים מגיעים כבר בימים הראשונים, ואת התמונה האמיתית של עלות לליד רואים אחרי 3 עד 4 שבועות.</p></details>
   <details><summary>יש לי כבר חשבון גוגל אדס, אפשר להמשיך ממנו?</summary><p>כן. מתחילים מבדיקה של החשבון הקיים, ולרוב יש בו כסף שאפשר להפסיק לבזבז כבר בשבוע הראשון.</p></details>
+  <details><summary>מה ההבדל בין מומחה גוגל אדס עצמאי לחברת PPC?</summary><p>בחברת PPC החשבון עובר בדרך כלל לאיש צוות זוטר. כאן מי שבונה את הקמפיין הוא גם מי שמנהל אותו ומדבר איתכם, עם ניסיון בחברות כמו Level Access ו-UserWay.</p></details>
   <details><summary>צריך אתר?</summary><p>לא חובה. אם אין דף מתאים, דף הנחיתה הוא חלק מהשירות.</p></details>
 </section>
 
