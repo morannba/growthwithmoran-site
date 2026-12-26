@@ -1,9 +1,9 @@
 ---
 title: About
-seo_title: About Moran Wiesel: B2B market research and growth consultant
-description: Moran Wiesel, a consultant for B2B companies. Market and competitor research first, then execution: websites, Google Ads, SEO, analytics and measurement through to the deal.
+seo_title: About Moran Wiesel: market research and go-to-market for B2B
+description: Moran Wiesel, a consultant for B2B companies. Market and competitor research first, go-to-market strategy next, then the digital execution that carries it out.
 ---
-I'm a consultant for B2B companies. I started in marketing, product and data, and spent more than a decade where those areas meet: at William Hill, UserWay, Revuze and Level Access.
+I'm a consultant for B2B companies. For more than a decade I have worked where marketing, product and data meet: at William Hill, UserWay, Revuze and Level Access.
 
 ## What I believe
 
@@ -11,11 +11,11 @@ A company should understand its market before it invests in it. Usually you get 
 
 ## What I work on
 
-**Market and competitive research.** Where the demand is, who is already there, which gap is still open, and which questions to ask potential customers and people in the field. The research stands on its own, and it also feeds outbound and account-based marketing.
+**Market and competitive research.** Where the demand is, who is already there, which gap is still open, and which questions to ask potential customers and people in the field. The research stands on its own. The same approach also serves M&A work, as research for a deal, without financial advice or valuation.
 
-**Direction and growth.** Which customer to go after, where to focus, how to position the offer, and which acquisition channels are worth testing first.
+**Market entry and go-to-market.** Where to enter, which customer to go after, how to position the offer, and which channels to test first. This applies to a startup with a product and no clear sales path, and to a company entering a new market.
 
-**Execution and measurement.** SEO, Google Ads, websites and landing pages, analytics and CRO, automation and AI tools. These are the tools I use to carry out decisions. They are not the whole of what I do.
+**Digital execution.** SEO, Google Ads, websites and landing pages, analytics and CRO, automation and AI tools. These are how I carry out a decision. Building them myself is part of what I bring, not an add-on.
 
 ## How I work
 

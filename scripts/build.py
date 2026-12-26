@@ -399,10 +399,12 @@ def build():
         if related:
             rel_html = f'<section class="block"><h2>מדריכים בנושא</h2><div class="grid">{"".join(guide_card(g) for g in related)}</div></section>'
         others = "".join(f'<a href="/services/{o["slug"]}/">{html.escape(o["short"])}</a>' for o in services if o is not s)
+        tie = "" if s["slug"] == "market-research" else '<p class="svc-tie">השירות הזה בא אחרי ההבנה של השוק. <a href="/services/market-research/">מחקר שוק וכניסה לשוק</a> הוא השלב שמגדיר לאן לכוון אותו.</p>'
         body = f"""
 <article class="wrap article">
   <h1>{html.escape(s['title'])}</h1>
   <p class="lead">{html.escape(s['description'])}</p>
+  {tie}
   <div class="prose">{s['body_html']}</div>
   {cta_box(s.get('cta', 'רוצים לבדוק אם זה מתאים לכם?'))}
   {rel_html}
@@ -482,7 +484,8 @@ def build():
     urls.append(("/en/services/", today))
     for x in en_services:
         x_html, _ = md_to_html(x["body"])
-        x_body = f"""<article class="wrap article"><h1>{html.escape(x['title'])}</h1><p class="lead">{html.escape(x['description'])}</p><div class="prose">{x_html}</div>{brand_home._cta(wa_link(EN_UI["wa_text"]), x.get("cta", "Want to see whether this fits you?"), "A short WhatsApp conversation, no commitment.", "Send a WhatsApp message")}</article>"""
+        tie_en = "" if x["slug"] == "market-research" else '<p class="svc-tie">This comes after understanding the market. <a href="/en/services/market-research/">Market research and go-to-market</a> defines where it should point.</p>'
+        x_body = f"""<article class="wrap article"><h1>{html.escape(x['title'])}</h1><p class="lead">{html.escape(x['description'])}</p>{tie_en}<div class="prose">{x_html}</div>{brand_home._cta(wa_link(EN_UI["wa_text"]), x.get("cta", "Want to see whether this fits you?"), "A short WhatsApp conversation, no commitment.", "Send a WhatsApp message")}</article>"""
         x_schema = {"@context": "https://schema.org", "@type": "Service", "name": x["title"], "description": x["description"],
                     "provider": {"@type": "ProfessionalService", "name": SITE["name"], "url": SITE["url"] + "/en/"}, "areaServed": "IL"}
         write(f"/en/services/{x['slug']}/", page(path=f"/en/services/{x['slug']}/", lang="en", extra_head=HREFLANG,
