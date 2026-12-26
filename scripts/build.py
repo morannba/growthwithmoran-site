@@ -146,7 +146,7 @@ def load(folder):
 
 
 # ---------------------------------------------------------------- layout
-CSS_VERSION = "6"
+CSS_VERSION = "7"
 
 # Google tag on every page. AW-979361646 is the Google Ads tag; in Google it also
 # sends to the GA4 property "growth with moran" (the /leads/ page has been reporting
@@ -173,18 +173,35 @@ def contact_links():
     return links
 
 
-def page(*, path, title, description, body, schema=None, crumbs=None, extra_head=""):
+EN_UI = {
+    "home": "Home", "home_href": "/en/", "nav": "Main navigation", "dir": "ltr", "locale": "en_US",
+    "menu": [("What I work on", "/en/#focus"), ("About", "/en/about/")],
+    "wa": "Message on WhatsApp", "wa_text": "Hi Moran, I came from the website and would like to hear more",
+    "alt": ("/", "he", "עברית"), "footer_h": "Contact",
+}
+HE_UI = {
+    "home": "ראשי", "home_href": "/", "nav": "ניווט ראשי", "dir": "rtl", "locale": "he_IL",
+    "menu": [("שירותים", "/services/"), ("מדריכים", "/guides/"), ("מי אני", "/about/"), ("צור קשר", "/contact/")],
+    "wa": "וואטסאפ", "wa_text": "היי מורן, הגעתי מהאתר ואשמח לשמוע פרטים",
+    "alt": ("/en/", "en", "EN"), "footer_h": "יצירת קשר",
+}
+HREFLANG = ('<link rel="alternate" hreflang="he" href="https://growthwithmoran.com/">'
+            '<link rel="alternate" hreflang="en" href="https://growthwithmoran.com/en/">')
+
+
+def page(*, path, title, description, body, schema=None, crumbs=None, extra_head="", lang="he"):
     canonical = SITE["url"] + path
+    UI = EN_UI if lang == "en" else HE_UI
     crumbs_html = ""
     if crumbs:
-        parts = ['<a href="/">ראשי</a>'] + [
+        parts = [f'<a href="{UI["home_href"]}">{UI["home"]}</a>'] + [
             (f'<a href="{u}">{html.escape(t)}</a>' if u else f"<span>{html.escape(t)}</span>") for t, u in crumbs
         ]
         crumbs_html = '<nav class="crumbs" aria-label="פירורי לחם">' + " / ".join(parts) + "</nav>"
         bl = {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ראשי", "item": SITE["url"] + "/"}]
+            "itemListElement": [{"@type": "ListItem", "position": 1, "name": UI["home"], "item": SITE["url"] + UI["home_href"]}]
             + [
                 {"@type": "ListItem", "position": i + 2, "name": t, **({"item": SITE["url"] + u} if u else {})}
                 for i, (t, u) in enumerate(crumbs)
@@ -196,7 +213,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
     )
     full_title = title if SITE["name"] in title else f"{title} | {SITE['name']}"
     return f"""<!doctype html>
-<html lang="he" dir="rtl">
+<html lang="{lang}" dir="{UI['dir']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,7 +221,7 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="he_IL">
+<meta property="og:locale" content="{UI['locale']}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
@@ -222,13 +239,11 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="/"><i class="mk" aria-hidden="true"></i>Growth With Moran</a>
-    <nav class="menu" aria-label="ניווט ראשי">
-      <a href="/services/">שירותים</a>
-      <a href="/guides/">מדריכים</a>
-      <a href="/about/">מי אני</a>
-      <a href="/contact/">צור קשר</a>
+    <nav class="menu" aria-label="{UI['nav']}">
+      {''.join(f'<a href="{u}">{t}</a>' for t, u in UI['menu'])}
     </nav>
-    <a class="btn btn-sm" href="{wa_link()}" rel="nofollow">וואטסאפ</a>
+    <a class="btn btn-sm" href="{wa_link(UI['wa_text'])}" rel="nofollow">{UI['wa']}</a>
+    <a class="lang" href="{UI['alt'][0]}" hreflang="{UI['alt'][1]}">{UI['alt'][2]}</a>
   </div>
 </header>
 <main>
@@ -242,11 +257,10 @@ def page(*, path, title, description, body, schema=None, crumbs=None, extra_head
       <p>{SITE['tagline']}</p>
     </div>
     <div>
-      <strong>שירותים</strong>
-      {FOOTER_SERVICES}
+      {'' if lang == 'en' else '<strong>שירותים</strong>' + FOOTER_SERVICES}
     </div>
     <div>
-      <strong>יצירת קשר</strong>
+      <strong>{UI['footer_h']}</strong>
       {contact_links()}
     </div>
   </div>
@@ -330,106 +344,23 @@ def build():
         "knowsAbout": ["Google Ads", "GA4", "Google Tag Manager", "SEO", "CRO", "Attribution", "GEO"],
     }
 
-    # ---- home
+    # ---- home: personal-brand direction (bodies in scripts/brand_home.py)
     svc_cards = "".join(
         f'<a class="card" href="/services/{s["slug"]}/"><span class="tag">{html.escape(s["short"])}</span>'
         f'<h3>{html.escape(s["title"])}</h3><p>{html.escape(s["description"])}</p></a>'
         for s in services
     )
-    case = guides_by_slug.get("programmatic-seo-case-study")
-    svc_list = "".join(
-        f'<a class="svc-row rv" href="/services/{s["slug"]}/"><span class="svc-num">{i:02d}</span>'
-        f'<span class="svc-body"><span class="svc-name">{html.escape(s["short"])}</span><span class="svc-desc">{html.escape(s["description"])}</span></span>'
-        f'<span class="svc-arrow" aria-hidden="true">←</span></a>'
-        for i, s in enumerate(services, 1)
-    )
-    tools = ["Google Ads", "GA4", "Google Tag Manager", "BigQuery", "Looker Studio", "HubSpot", "Salesforce", "Meta Ads", "Search Console", "Microsoft Clarity", "Claude", "MCP"]
-    marquee = "".join(f"<li>{t}</li>" for t in tools)
-    case_html = ""
-    if case:
-        case_html = f"""
-<section class="case">
-  <div class="wrap case-in rv">
-    <div class="case-copy">
-      <p class="eyebrow light">Case Study</p>
-      <h2>שני אתרי דאטה שנבנו מאפס, עם AI, ועלו לגוגל</h2>
-      <p>איך הפכתי מאגרי מידע ציבוריים לעשרות אלפי עמודים שגוגל מאנדקס: מחקר ביקוש דרך MCP, סקריפטים ש-Claude כתב, ואתר סטטי בלי שרת.</p>
-      <a class="btn btn-light" href="/guides/{case['slug']}/">לקריאת ה-Case Study</a>
-    </div>
-    <dl class="stats">
-      <div><dt>350K+</dt><dd>רשומות ב-fccid.info</dd></div>
-      <div><dt>70K+</dt><dd>עמודים ב-510kdb.com</dd></div>
-      <div><dt>&lt;1 דקה</dt><dd>לבנות את כל האתר מחדש</dd></div>
-      <div><dt>$0</dt><dd>אחסון חודשי ל-510kdb</dd></div>
-    </dl>
-  </div>
-</section>"""
-    home = f"""
-<section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow">Growth · Data · Performance</p>
-      <h1>לדעת איזה קמפיין <em>באמת</em> מביא לקוחות.</h1>
-      <p class="lead">אני מחבר את Google Ads, GA4, ה-CRM והאתר לתמונה אחת, כדי שכל שקל בפרסום ילך למה שמביא הכנסה, ולא רק לידים.</p>
-      <div class="hero-cta">
-        <a class="btn" href="{wa_link()}" rel="nofollow">לקבוע שיחה קצרה</a>
-        <a class="btn btn-ghost" href="#services">מה אני עושה</a>
-      </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 420 360" class="flow" role="img" aria-label="מקורות דאטה זורמים לאחסון אחד ומשם לדוח">
-        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#141414">
-          <rect x="0" y="16" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="42" text-anchor="middle">Google Ads</text>
-          <rect x="0" y="80" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="106" text-anchor="middle">GA4</text>
-          <rect x="0" y="144" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="170" text-anchor="middle">Search Console</text>
-          <rect x="0" y="208" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="234" text-anchor="middle">CRM</text>
-          <rect x="0" y="272" width="120" height="42" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="60" y="298" text-anchor="middle">Meta</text>
-        </g>
-        <g fill="none" stroke="#141414" stroke-width="2" stroke-dasharray="5 5">
-          <path d="M120 37 C170 37 160 170 200 170"/><path d="M120 101 C170 101 170 170 200 170"/><path d="M120 165 L200 170"/><path d="M120 229 C170 229 170 170 200 170"/><path d="M120 293 C170 293 170 170 200 170"/>
-        </g>
-        <rect x="200" y="132" width="120" height="76" fill="#ffd23f" stroke="#141414" stroke-width="3"/>
-        <text x="260" y="162" text-anchor="middle" font-family="Secular One, sans-serif" font-size="18" fill="#141414">מחסן דאטה</text>
-        <text x="260" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141414">מקור אמת אחד</text>
-        <path d="M320 170 L356 170" stroke="#141414" stroke-width="2.5"/>
-        <rect x="358" y="140" width="60" height="60" fill="#141414"/>
-        <text x="388" y="178" text-anchor="middle" font-family="Secular One, sans-serif" font-size="22" fill="#ffd23f">₪</text>
-        <text x="260" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5a5a">הכנסה לפי ערוץ</text>
-      </svg>
-    </div>
-  </div>
-  <div class="wrap">
-    <ul class="proof">
-      <li><strong>10+</strong> שנים ב-Marketing, Product ו-Data</li>
-      <li><strong>₪3,000+</strong> תקציב פרסום חודשי שממנו מתאים לעבוד יחד</li>
-    </ul>
-  </div>
-</section>
-<section class="marquee" aria-label="כלים שאני עובד איתם"><ul>{marquee}{marquee}</ul></section>
-<section class="wrap block" id="services">
-  <div class="sec-head rv"><p class="eyebrow">שירותים</p><h2>מה אני עושה</h2></div>
-  <div class="svc-list">{svc_list}</div>
-</section>
-{case_html}
-<section class="wrap block">
-  <div class="sec-head rv"><p class="eyebrow">תהליך</p><h2>איך זה עובד</h2></div>
-  <ol class="step-list">
-    <li class="rv"><strong>אבחון</strong><span>מסתכלים יחד על החשבונות: מה נמדד, מה לא נמדד, ואיפה המספרים לא מסתדרים.</span></li>
-    <li class="rv"><strong>תיקון מדידה</strong><span>המרות נכונות ב-Google Ads וב-GA4, חיבור ל-CRM, ומעקב אחרי ליד עד שהוא הופך ללקוח.</span></li>
-    <li class="rv"><strong>אופטימיזציה</strong><span>מזיזים תקציב לקמפיינים שמביאים לקוחות, משפרים דפי נחיתה ומודדים כל שינוי.</span></li>
-  </ol>
-</section>
-<section class="wrap block">
-  <div class="sec-head rv"><div><p class="eyebrow">ידע</p><h2>מדריכים אחרונים</h2></div><a class="more" href="/guides/">לכל המדריכים ←</a></div>
-  <div class="grid">{''.join(guide_card(g) for g in [x for x in guides if x['slug'] != 'programmatic-seo-case-study'][:6])}</div>
-</section>
-<div class="wrap">{cta_box()}</div>
-"""
-    write("/", page(path="/", title=f"{SITE['name']} | ניהול Google Ads, אנליטיקס ו-SEO לעסקים",
-                    description="ייעוץ וניהול Google Ads, הטמעת GA4 ו-GTM, Attribution, SEO ו-CRO לעסקים שמשקיעים בפרסום. לדעת איזה קמפיין מביא לקוחות ולא רק לידים.",
-                    body=home, schema=[org]))
+    import brand_home
+    write("/", page(path="/", extra_head=HREFLANG, schema=[org],
+                    title=f"{SITE['name']} | מחקר שוק וצמיחה לחברות B2B",
+                    description="יועץ לחברות B2B: מחקר שוק ומתחרים קודם, ואחר כך ביצוע: אתר, Google Ads, SEO ואנליטיקה, עד העסקה.",
+                    body=brand_home.he(wa_link, cta_box)))
     urls.append(("/", today))
+    write("/en/", page(path="/en/", lang="en", extra_head=HREFLANG, schema=[org],
+                       title=f"{SITE['name']} | Market research and growth consulting for B2B",
+                       description="Consulting for B2B companies: market and competitor research first, then execution through to the deal.",
+                       body=brand_home.en(wa_link)))
+    urls.append(("/en/", today))
 
     # ---- services
     write("/services/", page(path="/services/", title="שירותים", description="ניהול Google Ads, הטמעת GA4, Attribution, SEO, CRO ונראות ב-AI. כל השירותים של Growth With Moran.",
@@ -503,6 +434,13 @@ def build():
         urls.append((f"/guides/{g['slug']}/", updated))
 
     # ---- about / contact
+    import brand_home
+    for p in load("en/pages"):
+        path = f"/en/{p['slug']}/"
+        body = f'<article class="wrap article"><h1>{html.escape(p["title"])}</h1><div class="prose">{p["body_html"]}</div>{brand_home._cta(wa_link(EN_UI['wa_text']), "Want to talk about your market?", "A short WhatsApp conversation, no commitment. I will tell you what I would look at first.", "Send a WhatsApp message")}</article>'
+        write(path, page(path=path, lang="en", extra_head=HREFLANG, title=p.get("seo_title", p["title"]),
+                         description=p["description"], body=body, crumbs=[(p["title"], None)]))
+        urls.append((path, today))
     for p in load("pages"):
         path = f"/{p['slug']}/"
         body = f'<article class="wrap article"><h1>{html.escape(p["title"])}</h1><div class="prose">{p["body_html"]}</div>{cta_box()}</article>'
@@ -515,7 +453,8 @@ def build():
   <a class="card" href="{wa_link()}" rel="nofollow"><span class="tag">הכי מהיר</span><h3>וואטסאפ</h3><p>{SITE['phone_display']}</p></a>
   {mail_card}
 </div></article>"""
-        write(path, page(path=path, title=p.get("seo_title", p["title"]), description=p["description"], body=body, crumbs=[(p["title"], None)]))
+        write(path, page(path=path, title=p.get("seo_title", p["title"]), description=p["description"], body=body,
+                         crumbs=[(p["title"], None)], extra_head=HREFLANG if p["slug"] == "about" else ""))
         urls.append((path, today))
 
     # ---- redirects from old SITE123 URLs
