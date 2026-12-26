@@ -3,6 +3,7 @@
 > צמיחה שמבוססת על דאטה: Google Ads, אנליטיקס, SEO ו-CRO. ייעוץ וניהול לעסקים בישראל.
 
 ## שירותים
+- [מחקר שוק ואסטרטגיית כניסה לשוק (Go-to-Market)](https://growthwithmoran.com/services/market-research/): לפני שמוציאים תקציב: מחקר שוק ותחרות, זיהוי הזדמנות ואסטרטגיית כניסה לשוק, לסטארט-אפ עם מוצר שלא יודע איך למכור אותו, או לחברה שנכנסת לשוק חדש.
 - [ניהול קמפיינים ב-Google Ads לעסקים שמשקיעים בפרסום](https://growthwithmoran.com/services/google-ads/): ניהול ואופטימיזציה של Google Ads עם דגש על לקוחות ולא על לידים: מדידה נכונה, מבנה חשבון, מונחי חיפוש, Performance Max והעברת נתוני מכירות לגוגל.
 - [הטמעת מדידה: GA4, Google Tag Manager והמרות](https://growthwithmoran.com/services/tracking/): הקמה ותיקון של GA4 ו-GTM: אירועים נכונים, מדידת טפסים, טלפון ווואטסאפ, Consent Mode, ובדיקה שהמספרים ב-GA4 וב-Google Ads מסתדרים.
 - [Attribution וחיבור ה-CRM לקמפיינים](https://growthwithmoran.com/services/attribution/): לדעת איזה ערוץ מביא לקוחות ולא רק לידים: שמירת מקור הליד ב-CRM, העברת מכירות חזרה ל-Google Ads ו-Meta, ודוח אחד שמחבר שיווק להכנסה.
