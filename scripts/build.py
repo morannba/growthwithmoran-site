@@ -193,13 +193,13 @@ def contact_links(lang="he"):
 
 EN_UI = {
     "home": "Home", "home_href": "/en/", "nav": "Main navigation", "dir": "ltr", "locale": "en_US",
-    "menu": [("What I work on", "/en/#focus"), ("Services", "/en/services/"), ("About", "/en/about/")],
+    "menu": [("Market research", "/en/services/market-research/"), ("Execution", "/en/services/"), ("About", "/en/about/"), ("Contact", "/en/contact/")],
     "wa": "Message on WhatsApp", "wa_text": "Hi Moran, I came from the website and would like to hear more",
     "alt": ("/", "he", "עברית"), "footer_h": "Contact",
 }
 HE_UI = {
     "home": "ראשי", "home_href": "/", "nav": "ניווט ראשי", "dir": "rtl", "locale": "he_IL",
-    "menu": [("שירותים", "/services/"), ("מדריכים", "/guides/"), ("מי אני", "/about/"), ("צור קשר", "/contact/")],
+    "menu": [("מחקר שוק וכניסה לשוק", "/services/market-research/"), ("ביצוע דיגיטלי", "/services/"), ("מדריכים", "/guides/"), ("מי אני", "/about/"), ("צור קשר", "/contact/")],
     "wa": "וואטסאפ", "wa_text": "היי מורן, הגעתי מהאתר ואשמח לשמוע פרטים",
     "alt": ("/en/", "en", "EN"), "footer_h": "יצירת קשר",
 }
@@ -325,10 +325,10 @@ def guide_card(g):
     )
 
 
-def cta_box(text="רוצים שאסתכל על החשבון שלכם?"):
+def cta_box(text="רוצים להבין קודם את השוק?"):
     return f"""<section class="cta-box rv">
   <h2>{html.escape(text)}</h2>
-  <p>שיחה קצרה בוואטסאפ, בלי התחייבות. אגיד לכם מה הייתי בודק קודם ואיפה לדעתי הכסף הולך לאיבוד.</p>
+  <p>שיחה קצרה בוואטסאפ, בלי התחייבות. אגיד לכם מה הייתי בודק קודם בשוק, ומה כדאי לעשות אחריו.</p>
   <a class="btn" href="{wa_link()}" rel="nofollow">לשלוח הודעה בוואטסאפ</a>
 </section>"""
 
@@ -370,19 +370,27 @@ def build():
     )
     import brand_home
     write("/", page(path="/", extra_head=HREFLANG, schema=[org],
-                    title=f"{SITE['name']} | מחקר שוק וצמיחה לחברות B2B",
+                    title=f"{SITE['name']} | מחקר שוק וכניסה לשוק לחברות B2B",
                     description="יועץ לחברות B2B: מחקר שוק ומתחרים קודם, ואחר כך ביצוע: אתר, Google Ads, SEO ואנליטיקה, עד העסקה.",
                     body=brand_home.he(wa_link, cta_box)))
     urls.append(("/", today))
     write("/en/", page(path="/en/", lang="en", extra_head=HREFLANG, schema=[org],
-                       title=f"{SITE['name']} | Market research and growth consulting for B2B",
+                       title=f"{SITE['name']} | Market research and go-to-market for B2B",
                        description="Consulting for B2B companies: market and competitor research first, then execution through to the deal.",
                        body=brand_home.en(wa_link)))
     urls.append(("/en/", today))
 
     # ---- services
+    svc_cards_market = "".join(
+        f'<a class="card" href="/services/{s["slug"]}/"><span class="tag">{html.escape(s["short"])}</span>'
+        f'<h3>{html.escape(s["title"])}</h3><p>{html.escape(s["description"])}</p></a>'
+        for s in services if s["slug"] == "market-research")
+    svc_cards_digital = "".join(
+        f'<a class="card" href="/services/{s["slug"]}/"><span class="tag">{html.escape(s["short"])}</span>'
+        f'<h3>{html.escape(s["title"])}</h3><p>{html.escape(s["description"])}</p></a>'
+        for s in services if s["slug"] != "market-research")
     write("/services/", page(path="/services/", title="שירותים", description="ניהול Google Ads, הטמעת GA4, Attribution, SEO, CRO ונראות ב-AI. כל השירותים של Growth With Moran.",
-                             body=f'<section class="wrap block"><h1>שירותים</h1><p class="lead">קודם מבינים את השוק והמתחרים, ואז מבצעים. כל שירות כאן הוא כלי לביצוע של ההחלטות האלה.</p><div class="grid">{svc_cards}</div></section><div class="wrap">{cta_box()}</div>',
+                             body=f'<section class="wrap block"><h1>איך אני עובד</h1><p class="lead">קודם מבינים את השוק, המתחרים וההזדמנות. רק אחר כך מחליטים מה לבנות. למטה: הכלים הדיגיטליים שמממשים החלטה שכבר ברורה.</p><div class="grid">{svc_cards_market}</div><h2 class="sub-h">ביצוע דיגיטלי, אחרי שהכיוון ברור</h2><div class="grid">{svc_cards_digital}</div></section><div class="wrap">{cta_box("רוצים להבין קודם את השוק?")}</div>',
                              crumbs=[("שירותים", None)]))
     urls.append(("/services/", today))
     for s in services:
@@ -468,8 +476,8 @@ def build():
         for i, x in enumerate(en_services, 1)
     )
     write("/en/services/", page(path="/en/services/", lang="en", extra_head=HREFLANG,
-                                title="Services", description="Market research, direction and growth, execution and measurement. The services of Growth With Moran.",
-                                body=f'<div class="wrap block"><div class="sec-head"><p class="eyebrow">Services</p><h1>What I do</h1></div><p class="lead">Research first, then execution as the tools. Pick the part you need.</p><div class="svc-list">{en_rows}</div></div>{brand_home._cta(wa_link(EN_UI["wa_text"]), "Want to talk about your market?", "A short WhatsApp conversation, no commitment. I will tell you what I would look at first.", "Send a WhatsApp message")}',
+                                title="How I work", description="Market research and go-to-market first, then the digital execution that carries out a chosen direction. Growth With Moran.",
+                                body=f'<div class="wrap block"><div class="sec-head"><p class="eyebrow">How I work</p><h1>Understand the market first</h1></div><p class="lead">Research comes first, then the digital execution that carries out a direction you have chosen.</p><div class="svc-list">{en_rows}</div></div>{brand_home._cta(wa_link(EN_UI["wa_text"]), "Want to talk about your market?", "A short WhatsApp conversation, no commitment. I will tell you what I would look at first.", "Send a WhatsApp message")}',
                                 crumbs=[("Services", None)]))
     urls.append(("/en/services/", today))
     for x in en_services:
