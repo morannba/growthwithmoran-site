@@ -247,3 +247,9 @@ h1{letter-spacing:-.02em;line-height:1.02}
 .eyebrow{direction:inherit;text-align:start}
 .eyebrow::before{display:none}
 .sec-head .more{margin-top:6px}
+
+/* Personal-brand homepage (2026-12): client list, language switch */
+.clients{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:var(--serif);font-size:22px;opacity:.85;margin-top:6px}
+.lang{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.lang:hover{background:var(--gold)}
+.foot .lang{display:none}
