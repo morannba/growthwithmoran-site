@@ -352,15 +352,12 @@ def build():
   <div class="wrap case-in rv">
     <div class="case-copy">
       <p class="eyebrow light">Case Study</p>
-      <h2>שני אתרי דאטה שנבנו מאפס, עם AI, ועלו לגוגל</h2>
-      <p>איך הפכתי מאגרי מידע ציבוריים לעשרות אלפי עמודים שגוגל מאנדקס: מחקר ביקוש דרך MCP, סקריפטים ש-Claude כתב, ואתר סטטי בלי שרת.</p>
+      <h2>אתר דאטה שעלה לגוגל: מאגר ציבורי, עשרות אלפי עמודים</h2>
+      <p>איך מאגר ציבורי הופך לאלפי עמודים שגוגל מאנדקס: מחקר ביקוש, תבניות ואינדוקס בגלים. כך מלווה fccid.info, אתר של לקוח, ב-SEO.</p>
       <a class="btn btn-light" href="/guides/{case['slug']}/">לקריאת ה-Case Study</a>
     </div>
     <dl class="stats">
       <div><dt>350K+</dt><dd>רשומות ב-fccid.info</dd></div>
-      <div><dt>70K+</dt><dd>עמודים ב-510kdb.com</dd></div>
-      <div><dt>&lt;1 דקה</dt><dd>לבנות את כל האתר מחדש</dd></div>
-      <div><dt>$0</dt><dd>אחסון חודשי ל-510kdb</dd></div>
     </dl>
   </div>
 </section>"""
