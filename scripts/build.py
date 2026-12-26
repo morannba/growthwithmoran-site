@@ -390,7 +390,7 @@ def build():
         f'<h3>{html.escape(s["title"])}</h3><p>{html.escape(s["description"])}</p></a>'
         for s in services if s["slug"] != "market-research")
     write("/services/", page(path="/services/", title="שירותים", description="ניהול Google Ads, הטמעת GA4, Attribution, SEO, CRO ונראות ב-AI. כל השירותים של Growth With Moran.",
-                             body=f'<section class="wrap block"><h1>איך אני עובד</h1><p class="lead">קודם מבינים את השוק, המתחרים וההזדמנות. רק אחר כך מחליטים מה לבנות. למטה: הכלים הדיגיטליים שמממשים החלטה שכבר ברורה.</p><div class="grid">{svc_cards_market}</div><h2 class="sub-h">ביצוע דיגיטלי, אחרי שהכיוון ברור</h2><div class="grid">{svc_cards_digital}</div></section><div class="wrap">{cta_box("רוצים להבין קודם את השוק?")}</div>',
+                             body=f'<section class="wrap block"><h1>איך אני עובד</h1><p class="lead">קודם מבינים את השוק, המתחרים וההזדמנות. רק אחר כך מחליטים מה לבנות. ואותו אדם גם מבצע: הכלים הדיגיטליים שמממשים את ההחלטה, מ-SEO ו-Google Ads ועד מדידה.</p><div class="grid">{svc_cards_market}</div><h2 class="sub-h">הביצוע הדיגיטלי שלי</h2><div class="grid">{svc_cards_digital}</div></section><div class="wrap">{cta_box("רוצים להבין קודם את השוק?")}</div>',
                              crumbs=[("שירותים", None)]))
     urls.append(("/services/", today))
     for s in services:
@@ -477,7 +477,7 @@ def build():
     )
     write("/en/services/", page(path="/en/services/", lang="en", extra_head=HREFLANG,
                                 title="How I work", description="Market research and go-to-market first, then the digital execution that carries out a chosen direction. Growth With Moran.",
-                                body=f'<div class="wrap block"><div class="sec-head"><p class="eyebrow">How I work</p><h1>Understand the market first</h1></div><p class="lead">Research comes first, then the digital execution that carries out a direction you have chosen.</p><div class="svc-list">{en_rows}</div></div>{brand_home._cta(wa_link(EN_UI["wa_text"]), "Want to talk about your market?", "A short WhatsApp conversation, no commitment. I will tell you what I would look at first.", "Send a WhatsApp message")}',
+                                body=f'<div class="wrap block"><div class="sec-head"><p class="eyebrow">How I work</p><h1>Understand the market first</h1></div><p class="lead">Research comes first. The same person then builds and runs the digital side: SEO, Google Ads, websites, measurement.</p><div class="svc-list">{en_rows}</div></div>{brand_home._cta(wa_link(EN_UI["wa_text"]), "Want to talk about your market?", "A short WhatsApp conversation, no commitment. I will tell you what I would look at first.", "Send a WhatsApp message")}',
                                 crumbs=[("Services", None)]))
     urls.append(("/en/services/", today))
     for x in en_services:
