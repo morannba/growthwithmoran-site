@@ -28,8 +28,8 @@ def _worlds(items):
 def he(wa_link, cta_box, case_html=""):
     worlds = _worlds([
         ("01", "מחקר שוק ותחרות", "איפה הביקוש, מי כבר שם, איזה פער פתוח. כולל שיחות עם לקוחות פוטנציאליים ועם אנשים בתחום. עומד בפני עצמו.", "#focus"),
-        ("02", "כיוון וצמיחה", "לאיזה לקוח לפנות, איך למצב את ההצעה, ואילו ערוצי רכישה כדאי לבחון קודם. בסיס ל-outbound ול-ABM.", "#focus"),
-        ("03", "ביצוע", "SEO, Google Ads, אתרים ודפי נחיתה, תוכן ואוטומציה. הביצוע בא אחרי ההבנה, ולא במקומה.", "/services/"),
+        ("02", "כניסה לשוק ו-Go-to-Market", "לאן להיכנס, לאיזה לקוח, איך למצב את ההצעה ואילו ערוצים לבחון קודם. לסטארט-אפ עם מוצר, או לחברה שנכנסת לשוק חדש.", "/services/market-research/"),
+        ("03", "ביצוע דיגיטלי, באותו מקום", "אותו אדם שחקר את השוק גם בונה ומריץ: SEO, Google Ads, אתרים ודפי נחיתה, תוכן ואוטומציה. ההחלטה והביצוע לא מתנתקים.", "/services/"),
         ("04", "מדידה", "אנליטיקה, GA4 ו-CRO. כל פעולה מחוברת לפגישות ולעסקאות, ומשנים כיוון לפי מה שהמספרים מראים.", "/services/"),
     ])
     clients = "".join(f"<span>{html.escape(c)}</span>" for c in CLIENTS)
@@ -79,8 +79,8 @@ def he(wa_link, cta_box, case_html=""):
 def en(wa_link, case_html=""):
     worlds = _worlds([
         ("01", "Market and competitive research", "Where the demand is, who is already there, and which gap is still open. Includes interviews with potential customers and people in the field. Stands on its own.", "#focus"),
-        ("02", "Direction and growth", "Which customer to go after, how to position the offer, and which acquisition channels to test first. The basis for outbound and account-based marketing.", "#focus"),
-        ("03", "Execution", "SEO, Google Ads, websites and landing pages, content and automation. Execution comes after understanding the market, not instead of it.", "#focus"),
+        ("02", "Market entry and go-to-market", "Where to enter, which customer to go after, how to position the offer and which channels to test first. For a startup with a product, or a company entering a new market.", "/en/services/market-research/"),
+        ("03", "Digital execution, same person", "The one who researched the market also builds and runs it: SEO, Google Ads, websites and landing pages, content and automation. Direction and delivery stay together.", "/en/services/"),
         ("04", "Measurement", "Analytics, GA4 and CRO. Every action is tied to meetings and deals, and the direction changes based on what the numbers show.", "#focus"),
     ])
     clients = "".join(f"<span>{html.escape(c)}</span>" for c in CLIENTS)
