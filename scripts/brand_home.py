@@ -34,9 +34,14 @@ def he(wa_link, cta_box, case_html=""):
     ])
     clients = "".join(f"<span>{html.escape(c)}</span>" for c in CLIENTS)
     return f"""
-<section class="hero">
+<section class="hero hero-split">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-in">
+        <div class="hero-art" aria-hidden="true">
+      <div class="art-layer l1" data-depth="0.12"><span class="art-sun"></span></div>
+      <div class="art-layer l2" data-depth="0.28"><svg viewBox="0 0 320 320"><path d="M10 290 C90 280 120 210 160 170 S240 90 310 30" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M10 310 H310" stroke="#141414" stroke-width="2" stroke-dasharray="4 8"/></svg></div>
+      <div class="art-layer l3" data-depth="0.45"><span class="art-tag">שוק</span><span class="art-tag t2">מתחרים</span><span class="art-tag t3">ביקוש</span></div>
+    </div>
     <div class="hero-copy">
       <p class="eyebrow">מחקר שוק · צמיחה · ביצוע</p>
       <h1>לפני שמביאים לקוחות, <em>מבינים את השוק</em>.</h1>
@@ -54,6 +59,7 @@ def he(wa_link, cta_box, case_html=""):
     </ul>
   </div>
 </section>
+{PARALLAX_JS}
 <section class="wrap block" id="focus">
   <div class="sec-head rv"><p class="eyebrow">תחומים</p><h2>מההבנה ועד הביצוע</h2></div>
   <p class="lead rv">המחקר הוא נקודת ההתחלה, וגם מה שאפשר לקנות בנפרד. הביצוע הוא הכלים שבהם אני משתמש כדי לממש החלטות.</p>
@@ -85,9 +91,14 @@ def en(wa_link, case_html=""):
     ])
     clients = "".join(f"<span>{html.escape(c)}</span>" for c in CLIENTS)
     return f"""
-<section class="hero">
+<section class="hero hero-split">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-in">
+        <div class="hero-art" aria-hidden="true">
+      <div class="art-layer l1" data-depth="0.12"><span class="art-sun"></span></div>
+      <div class="art-layer l2" data-depth="0.28"><svg viewBox="0 0 320 320"><path d="M10 290 C90 280 120 210 160 170 S240 90 310 30" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M10 310 H310" stroke="#141414" stroke-width="2" stroke-dasharray="4 8"/></svg></div>
+      <div class="art-layer l3" data-depth="0.45"><span class="art-tag">Market</span><span class="art-tag t2">Competitors</span><span class="art-tag t3">Demand</span></div>
+    </div>
     <div class="hero-copy">
       <p class="eyebrow">Market research · Growth · Execution</p>
       <h1>Before you chase customers, <em>understand the market</em>.</h1>
@@ -125,3 +136,8 @@ def en(wa_link, case_html=""):
 {case_html}
 <div class="wrap">{_cta(wa_link('Hi Moran, I would like a short call about market research and growth'), 'Want to talk about your market?', 'A short WhatsApp conversation, no commitment. I will tell you what I would look at first.', 'Send a WhatsApp message')}</div>
 """
+
+PARALLAX_JS = ("<script>(function(){var L=document.querySelectorAll('.art-layer[data-depth]');"
+    "if(!L.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+    "function u(){var y=scrollY;L.forEach(function(el){el.style.setProperty('--py',(-y*parseFloat(el.dataset.depth))+'px')})}"
+    "addEventListener('scroll',u,{passive:true});u()})();</script>")

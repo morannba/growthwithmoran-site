@@ -254,3 +254,15 @@ h1{letter-spacing:-.02em;line-height:1.02}
 .lang:hover{background:var(--gold)}
 .foot .lang{display:none}
 .svc-tie{border-right:4px solid var(--gold);padding:10px 16px;background:var(--surface);border-radius:10px;font-size:17px}
+/* Hero: split layout with layered depth (parallax via data-depth) */
+.hero-split .hero-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.hero-split .hero-copy h1{font-size:clamp(40px,5.6vw,76px);line-height:1.08;max-width:none}
+.hero-art{position:relative;min-height:420px;border:2px solid var(--ink);border-radius:24px;background:var(--surface);overflow:hidden}
+.art-layer{position:absolute;inset:0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.art-sun{position:absolute;width:200px;height:200px;border-radius:50%;background:var(--gold);left:26%;top:14%;border:2px solid var(--ink)}
+.art-layer.l2 svg{position:absolute;inset:0;width:100%;height:100%}
+.art-tag{position:absolute;right:8%;top:22%;background:var(--ink);color:var(--gold);font-weight:700;padding:8px 16px;border-radius:999px;font-size:15px}
+.art-tag.t2{top:52%;right:auto;left:8%;background:var(--surface);color:var(--ink);border:2px solid var(--ink)}
+.art-tag.t3{top:74%;right:26%;background:var(--gold);color:var(--ink);border:2px solid var(--ink)}
+@media (max-width:860px){.hero-split .hero-in{grid-template-columns:1fr;gap:28px}.hero-art{min-height:300px}}
+@media (prefers-reduced-motion:reduce){.art-layer{transform:none!important}}
