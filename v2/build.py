@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""growthwithmoran.com v2 builder.
+
+pages/<lang>/<path>.html hold page bodies with a small comment header (title, description, nav).
+This wraps them in the shared shell (head, header, footer) and writes to out/.
+  python3 v2/build.py            -> out/ with site-root-relative links (for GitHub Pages)
+  python3 v2/build.py --preview  -> out-preview/ with every link relative (for a private preview)
+"""
+import html as H
+import re
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "scripts"))
+from build import md_to_html  # markdown converter only; layout here is new
+CONTENT = HERE.parent / "content"
+PREVIEW = "--preview" in sys.argv
+OUT = HERE / ("out-preview" if PREVIEW else "out")
+HE_HOME = "he/" if PREVIEW else ""  # preview opens in English, so the Hebrew home moves aside
+WEB3FORMS_KEY = "4787cd2e-e46f-48c2-aabe-cf38d67b1ad3"  # public by design
+FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700"
+         "&family=Frank+Ruhl+Libre:wght@300..700&family=IBM+Plex+Sans:wght@400;500;600"
+         "&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap")
+
+T = {
+    "en": dict(dir="ltr", nav=[("research", "Market research", "en/market-research/"), ("services", "Services", "en/services/"),
+                               ("about", "About", "en/about/"), ("guides", "Guides", "en/guides/")],
+               cta=("Contact", "en/contact/"), other=("עברית", ""), menu="Menu",
+               form=dict(name="Name", email="Work email", company="Company or website", what="What are you trying to decide?",
+                         send="Send", sending="Sending…", ok="Thanks. I'll reply soon, usually the same day.",
+                         err="That didn't go through. WhatsApp works too: +972 54-755-8358."),
+               foot=dict(work="Work", co="Company", lang="Language", line="Market research, go-to-market strategy and the execution that carries it out.")),
+    "he": dict(dir="rtl", nav=[("research", "מחקר שוק", "market-research/"), ("services", "שירותים", "services/"),
+                               ("about", "אודות", "about/"), ("guides", "מדריכים", "guides/")],
+               cta=("צור קשר", "contact/"), other=("English", "en/"), menu="תפריט",
+               form=dict(name="שם", email="מייל", company="חברה או אתר", what="מה צריך להחליט?",
+                         send="שליחה", sending="שולח…", ok="תודה, אחזור בקרוב, בדרך כלל באותו יום.",
+                         err="השליחה לא עברה. אפשר גם בוואטסאפ: 054-7558358."),
+               foot=dict(work="עבודה", co="על", lang="שפה", line="מחקר שוק, אסטרטגיית כניסה לשוק והביצוע שמוציא אותה לפועל.")),
+}
+
+MARK_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">'
+            '<ellipse cx="12" cy="12" rx="10.5" ry="8"/><ellipse cx="13" cy="11.5" rx="6.5" ry="4.8"/>'
+            '<circle cx="14" cy="11" r="2.2" fill="#ff5b3d" stroke="none"/></svg>')
+
+
+def form_html(t):
+    f = t["form"]
+    return (f'<form class="f rv" data-key="{WEB3FORMS_KEY}" data-sending="{f["sending"]}" data-ok="{f["ok"]}" data-err="{f["err"]}">'
+            f'<label>{f["name"]}<input id="f-name" name="name" required autocomplete="name"></label>'
+            f'<label>{f["email"]}<input id="f-email" name="email" type="email" required autocomplete="email"></label>'
+            f'<label>{f["company"]}<input id="f-company" name="company" autocomplete="organization"></label>'
+            f'<label>{f["what"]}<textarea id="f-what" name="message" required></textarea></label>'
+            '<input type="checkbox" name="botcheck" hidden tabindex="-1">'
+            f'<button class="btn" type="submit">{f["send"]} <span class="arw">→</span></button><p class="msg" role="status"></p></form>')
+
+
+CLOSE = {
+    "en": dict(h="Tell me the decision <em>in front of you.</em>", p="A few lines are enough: what the product does, which market you are in or want to enter, and what you need to decide. I usually reply the same day.",
+               wa="Or WhatsApp: +972 54-755-8358", wat="Hi%20Moran%2C%20I%20found%20you%20on%20growthwithmoran.com"),
+    "he": dict(h="ספרו לי על ההחלטה <em>שמולכם.</em>", p="מספיקות כמה שורות: מה המוצר עושה, באיזה שוק אתם או לאן רוצים להיכנס, ומה צריך להחליט. בדרך כלל אני עונה באותו יום.",
+               wa="או בוואטסאפ: 054-7558358", wat="%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8"),
+}
+
+
+def close_html(lang):
+    c, t = CLOSE[lang], T[lang]
+    return (f'<section class="close dark" id="contact"><canvas class="bg" data-terrain="close" aria-hidden="true"></canvas><div class="wrap"><div class="rv">'
+            f'<h2>{c["h"]}</h2><p class="note">{c["p"]}</p><a class="wa" href="https://wa.me/972547558358?text={c["wat"]}">{c["wa"]} <span class="arw">→</span></a>'
+            f'</div>{form_html(t)}</div></section>')
+
+
+def shell(lang, meta, body, r):
+    t = T[lang]
+    nav = "".join(f'<a href="{r}{href}"{" aria-current=page" if meta.get("nav") == key else ""}>{label}</a>' for key, label, href in t["nav"])
+    other_href = meta.get("alt", t["other"][1]) or HE_HOME
+    home = "en/" if lang == "en" else HE_HOME
+    idx = "index.html" if PREVIEW else ""
+    fix = (lambda s: re.sub(r'href="((?:\.\./)*[^":#]*/)"', lambda m: f'href="{m.group(1)}{idx}"', s)) if PREVIEW else (lambda s: s)
+    foot_links = "".join(f'<li><a href="{r}{h}">{l}</a></li>' for _, l, h in t["nav"])
+    html = f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{t['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{meta['title']}</title>
+<meta name="claude:search" content="A preview of a consultant's website for market research and go-to-market strategy, with a deep green and coral design built around animated topographic contour lines, a scroll story from research to decision to execution, a list of questions, services and a contact form.">
+<meta name="description" content="{meta['description']}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="{r}assets/site.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+<a class="mark" href="{r}{home}">{MARK_SVG}Growth with Moran</a>
+<button class="burger" aria-label="{t['menu']}" aria-expanded="false"><span></span><span></span></button>
+<nav class="nav">{nav}<a class="lang" href="{r}{other_href}" hreflang="{'he' if lang == 'en' else 'en'}">{t['other'][0]}</a><a class="cta" href="{r}{t['cta'][1]}">{t['cta'][0]}</a></nav>
+</div></header>
+<main>
+{body.replace('{close}', close_html(lang)).replace('{formonly}', form_html(t)).replace('{r}', r)}
+</main>
+<footer class="ftr"><div class="wrap">
+<div><a class="mark" href="{r}{home}">{MARK_SVG}Growth with Moran</a><p>{t['foot']['line']}</p></div>
+<div><h4>{t['foot']['work']}</h4><ul>{foot_links}</ul></div>
+<div><h4>{t['cta'][0]}</h4><ul><li><a href="https://wa.me/972547558358">WhatsApp</a></li><li><a href="{r}{t['cta'][1]}">{t['cta'][0]}</a></li></ul></div>
+<div><h4>{t['foot']['lang']}</h4><ul><li><a href="{r}en/">English</a></li><li><a href="{r}{HE_HOME}">עברית</a></li></ul></div>
+<div class="base"><span>© 2026 Moran Wiesel</span><span>growthwithmoran.com</span></div>
+</div></footer>
+<script src="{r}assets/site.js"></script>
+</body>
+</html>
+"""
+    return fix(html)
+
+
+GLYPH = {"google-ads": 1, "seo": 2, "pseo": 3, "tracking": 4, "attribution": 5, "cro": 6, "geo": 7, "market-research": 8}
+L = {
+    "en": dict(svc_h="Research first. <em>Then the instruments.</em>", svc_p="Market research and go-to-market strategy lead. The execution tools follow the decision, each measured against customers, not clicks.",
+               lead="Where it starts", more="Other instruments", talk="Talk it through", guides_h="Guides", read="min read",
+               guides_p="Practical notes from the work: measurement, campaigns, search and conversion.",
+               guides_note="The guides are written in Hebrew for now. English guides on market research and go-to-market are on the way.",
+               svc_base="en/services/", research="en/market-research/", guide_base="guides/", toc="On this page"),
+    "he": dict(svc_h="קודם מחקר. <em>אחר כך הכלים.</em>", svc_p="מחקר שוק ואסטרטגיית כניסה לשוק מובילים. כלי הביצוע באים אחרי ההחלטה, וכל אחד נמדד בלקוחות, לא בקליקים.",
+               lead="מאיפה מתחילים", more="כלים נוספים", talk="לדבר על זה", guides_h="מדריכים", read="דקות קריאה",
+               guides_p="הערות מעשיות מהעבודה: מדידה, קמפיינים, חיפוש והמרות.", guides_note="",
+               svc_base="services/", research="market-research/", guide_base="guides/", toc="בעמוד הזה"),
+}
+
+
+def load(folder):
+    items = []
+    for f in sorted(folder.glob("*.md")):
+        raw = f.read_text(encoding="utf-8")
+        meta, body = {}, raw
+        if raw.startswith("---"):
+            _, fm, body = raw.split("---", 2)
+            for line in fm.strip().splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+        meta["slug"] = f.stem
+        meta["body"] = body
+        meta["words"] = len(re.findall(r"\w+", body))
+        items.append(meta)
+    return items
+
+
+def emit(lang, url, meta, body):
+    url = Path(url)
+    if PREVIEW and lang == "he" and str(url) == ".":
+        url = Path("he")
+    depth = len(url.parts)
+    r = "../" * depth if PREVIEW else "/"
+    dest = OUT / url / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(shell(lang, meta, body, r))
+    print("built", dest.relative_to(OUT))
+
+
+def services(lang):
+    l = L[lang]
+    items = sorted(load(CONTENT / ("en/services" if lang == "en" else "services")), key=lambda m: int(m.get("order", 9)))
+    rows = []
+    for m in items:
+        href = l["research"] if m["slug"] == "market-research" else l["svc_base"] + m["slug"] + "/"
+        first = m["slug"] == "market-research"
+        tag = f'<span class="tag">{l["lead"]}</span><br>' if first else ""
+        rows.append(f'<a class="rv{" first" if first else ""}" href="{{r}}{href}"><div>{tag}<h2>{H.escape(m.get("short", m["title"]))}</h2></div>'
+                    f'<p>{H.escape(m["description"])}</p><canvas data-glyph="{GLYPH.get(m["slug"], 9)}"></canvas></a>')
+    body = (f'<section class="ph pale"><div class="wrap"><h1>{l["svc_h"]}</h1><p class="lede rv">{l["svc_p"]}</p></div></section>'
+            f'<section class="pale"><div class="wrap idx">{"".join(rows)}</div></section>{{close}}')
+    emit(lang, l["svc_base"], dict(title=("Services" if lang == "en" else "שירותים") + " | Growth with Moran", description=l["svc_p"].replace("<em>", "").replace("</em>", ""), nav="services"), body)
+    for m in items:
+        if m["slug"] == "market-research":
+            continue
+        html_body, _ = md_to_html(m["body"])
+        others = "".join(f'<a href="{{r}}{l["svc_base"]}{o["slug"]}/"><canvas data-glyph="{GLYPH.get(o["slug"], 9)}"></canvas><h3>{H.escape(o.get("short", o["title"]))}</h3></a>'
+                         for o in items if o["slug"] not in (m["slug"], "market-research"))
+        body = (f'<section class="ph dark"><canvas class="fig" data-terrain="figure" data-seed="{GLYPH.get(m["slug"], 3)}" data-labels="[]" aria-hidden="true"></canvas>'
+                f'<div class="wrap"><h1>{H.escape(m["title"])}</h1><p class="lede rv">{H.escape(m["description"])}</p></div></section>'
+                f'<section class="svc"><div class="wrap"><aside><canvas data-glyph="{GLYPH.get(m["slug"], 9)}"></canvas><p>{H.escape(m.get("cta", ""))}</p>'
+                f'<a class="btn" href="#contact">{l["talk"]} <span class="arw">→</span></a></aside><div class="prose">{html_body}</div></div></section>'
+                f'<section class="more"><div class="wrap"><h2>{l["more"]}</h2><div class="scroll">{others}</div></div></section>{{close}}')
+        emit(lang, l["svc_base"] + m["slug"] + "/", dict(title=m.get("seo_title", m["title"]), description=m["description"], nav="services"), body)
+
+
+def guides(lang):
+    l = L[lang]
+    items = load(CONTENT / "guides")
+    rows = "".join(f'<a class="rv" href="{{r}}{l["guide_base"]}{m["slug"]}/" hreflang="he"><div><h3 dir="rtl" lang="he">{H.escape(m["title"])}</h3>'
+                   f'<p dir="rtl" lang="he">{H.escape(m.get("description", ""))}</p></div><span>{max(2, round(m["words"] / 200))} {l["read"]}</span></a>' for m in items)
+    note = f'<p class="gnote">{l["guides_note"]}</p>' if l["guides_note"] else ""
+    body = (f'<section class="ph pale"><canvas class="fig" data-terrain="figure" data-seed="7" data-labels="[]" aria-hidden="true"></canvas><div class="wrap"><h1>{l["guides_h"]}</h1><p class="lede rv">{l["guides_p"]}</p></div></section>'
+            f'<section><div class="wrap arch">{note}{rows}</div></section>{{close}}')
+    url = ("en/" if lang == "en" else "") + "guides/"
+    emit(lang, url, dict(title=l["guides_h"] + " | Growth with Moran", description=l["guides_p"], nav="guides"), body)
+    if lang != "he":
+        return
+    for m in items:
+        html_body, toc = md_to_html(m["body"])
+        toc_html = "".join(f'<a href="#{a}">{H.escape(t)}</a>' for a, t in toc)
+        body = (f'<article class="post pale"><div class="wrap" style="display:block"><header><h1>{H.escape(m["title"])}</h1><p class="meta">{max(2, round(m["words"] / 200))} {l["read"]}</p></header></div>'
+                f'<div class="wrap"><div class="prose">{html_body}</div><nav class="toc"><b>{l["toc"]}</b>{toc_html}</nav></div></article>{{close}}')
+        emit("he", f"guides/{m['slug']}/", dict(title=m.get("seo_title", m["title"]), description=m.get("description", ""), nav="guides"), body)
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(HERE / "assets", OUT / "assets")
+    for src in sorted((HERE / "pages").rglob("*.html")):
+        lang = src.relative_to(HERE / "pages").parts[0]
+        rel = src.relative_to(HERE / "pages" / lang)
+        text = src.read_text()
+        m = re.match(r"<!--(.*?)-->\s*", text, re.S)
+        meta = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in m.group(1).strip().splitlines())}
+        sub = rel.with_suffix("") if rel.stem != "index" else rel.parent
+        body = text[m.end():]
+        if lang == "he":
+            body = body.replace('href="{r}"', 'href="{r}' + HE_HOME + '"')
+        emit(lang, (Path("en") if lang == "en" else Path()) / sub, meta, body)
+    for lang in ("en", "he"):
+        services(lang)
+        guides(lang)
+    if PREVIEW and not (OUT / "index.html").exists():
+        (OUT / "index.html").write_text('<!DOCTYPE html><meta charset="utf-8"><title>Growth with Moran</title><meta http-equiv="refresh" content="0;url=en/index.html"><a href="en/index.html">English</a>')
+
+
+if __name__ == "__main__":
+    main()
