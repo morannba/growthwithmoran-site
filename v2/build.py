@@ -26,7 +26,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,
 
 T = {
     "en": dict(dir="ltr", nav=[("research", "Market research", "en/market-research/"), ("services", "Services", "en/services/"),
-                               ("about", "About", "en/about/")],
+                               ("about", "About", "en/about/"), ("guides", "Guides", "en/guides/")],
                cta=("Contact", "en/contact/"), other=("עברית", ""), menu="Menu",
                form=dict(name="Name", email="Work email", company="Company or website", what="What are you trying to decide?",
                          send="Send", sending="Sending…", ok="Thanks. I'll reply soon, usually the same day.",
@@ -221,25 +221,26 @@ def services(lang):
 
 def guides(lang):
     l = L[lang]
-    items = load(CONTENT / "guides")
-    rows = "".join(f'<a class="rv" href="{{r}}{l["guide_base"]}{m["slug"]}/" hreflang="he"><div><h3 dir="rtl" lang="he">{H.escape(m["title"])}</h3>'
-                   f'<p dir="rtl" lang="he">{H.escape(m.get("description", ""))}</p></div><span>{max(2, round(m["words"] / 200))} {l["read"]}</span></a>' for m in items)
-    note = f'<p class="gnote">{l["guides_note"]}</p>' if l["guides_note"] else ""
-    body = (f'<section class="ph pale"><canvas class="fig" data-terrain="figure" data-seed="7" data-labels="[]" aria-hidden="true"></canvas><div class="wrap"><h1>{l["guides_h"]}</h1><p class="lede rv">{l["guides_p"]}</p></div></section>'
-            f'<section><div class="wrap arch">{note}{rows}</div></section>{{close}}')
-    if lang == "en":
-        return  # no English guides yet: the English site must not link into Hebrew articles
-    url = "guides/"
-    emit(lang, url, dict(title=l["guides_h"] + " | Growth with Moran", description=l["guides_p"], nav="guides"), body)
-    if lang != "he":
+    items = load(CONTENT / ("guides" if lang == "he" else "en/guides"))
+    if not items:
         return
+    base = "guides/" if lang == "he" else "en/guides/"
+    rows = "".join(f'<a class="rv" href="{{r}}{base}{m["slug"]}/"><div><h3>{H.escape(m["title"])}</h3>'
+                   f'<p>{H.escape(m.get("description", ""))}</p></div><span>{max(2, round(m["words"] / 200))} {l["read"]}</span></a>' for m in items)
+    body = (f'<section class="ph pale"><canvas class="fig" data-terrain="figure" data-seed="7" data-labels="[]" aria-hidden="true"></canvas><div class="wrap"><h1>{l["guides_h"]}</h1><p class="lede rv">{l["guides_p"]}</p></div></section>'
+            f'<section><div class="wrap arch">{rows}</div></section>{{close}}')
+    obase = "en/guides/" if lang == "he" else "guides/"
+    other = {m["slug"] for m in load(CONTENT / ("en/guides" if lang == "he" else "guides"))}
+    emit(lang, base, dict(title=l["guides_h"] + " | Growth with Moran", description=l["guides_p"], nav="guides", alt=obase), body)
     for m in items:
         html_body, toc = md_to_html(m["body"])
         toc_html = "".join(f'<a href="#{a}">{H.escape(t)}</a>' for a, t in toc)
         body = (f'<article class="post pale"><div class="wrap" style="display:block"><header><h1>{H.escape(m["title"])}</h1><p class="meta">{max(2, round(m["words"] / 200))} {l["read"]}</p></header></div>'
                 f'<div class="wrap"><div class="prose">{html_body}</div><nav class="toc"><b>{l["toc"]}</b>{toc_html}</nav></div></article>{{close}}')
-        emit("he", f"guides/{m['slug']}/", dict(title=m.get("seo_title", m["title"]), description=m.get("description", ""), nav="guides"), body)
-
+        meta = dict(title=m.get("seo_title", m["title"]), description=m.get("description", ""), nav="guides")
+        if m["slug"] in other:
+            meta["alt"] = f"{obase}{m['slug']}/"
+        emit(lang, f"{base}{m['slug']}/", meta, body)
 
 def snapshot():
     import json
