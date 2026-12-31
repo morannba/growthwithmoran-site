@@ -336,3 +336,9 @@ form.f .msg{font-size:15px;margin:0}
 [dir=rtl] .hero h1{line-height:1.02}
 [dir=rtl] .mark{font-family:var(--display)}
 [dir=rtl] canvas[data-terrain]{transform:scaleX(-1)}
+
+/* readability: lower-contrast cut of Bodoni (small optical size = thicker hairlines), a touch heavier, softer white on dark */
+h1,h2,h3,.big,.row,blockquote,.mark,.split .k,.route .card .k,.sheet .n,.doc .t{font-optical-sizing:none;font-variation-settings:"opsz" 11}
+:not([dir=rtl]) h1,:not([dir=rtl]) h2,:not([dir=rtl]) h3{font-weight:500}
+.dark h1,.dark h2,.dark h3,.close h2,.contact h1,.quote blockquote{color:#e8ede6}
+.hero h1{letter-spacing:-.03em}
