@@ -25,7 +25,7 @@ def snapshot_he_body(d, sec, svg, nm, hi):
 <div class="figs">
 <div><b>{c['total']:.0f}</b><span>מודעות דרושים בבנייה ב-Indeed, מול 100 בפברואר 2020. בהנדסה אזרחית: {ce['total']:.0f}.</span></div>
 <div><b class="c"><bdi>{c['stale']:.1f}×</bdi></b><span>משרות בנייה פתוחות לכל משרה חדשה, בהשוואה ל-2020. משרות נשארות פתוחות יותר זמן.</span></div>
-<div><b><bdi>720 vs 40</bdi></b><span>חיפושים חודשיים בארה"ב של "construction staffing" מול "healthcare recruiting software".</span></div>
+<div><b><bdi>720 vs 40</bdi></b><span>חיפושים חודשיים בארה"ב של <bdi>"construction staffing"</bdi> מול <bdi>"healthcare recruiting software"</bdi>.</span></div>
 </div></div></section>
 
 <section class="sec pale"><div class="wrap">
@@ -52,7 +52,7 @@ def snapshot_he_body(d, sec, svg, nm, hi):
 <section class="sec pale"><div class="wrap">
 <div class="head"><h2>קונים מחפשים <em>אנשים,</em> לא תוכנה.</h2><p>כמעט אף אחד בארה"ב לא מחפש "תוכנת גיוס" לפי ענף. קבלנים מחפשים השמה ואיך לגייס. מוצר שממצב את עצמו מול עמלות חברות ההשמה מדבר בשפה שלהם, והעונה חשובה: שאלות על גיוס מזנקות לפני הסתיו.</p></div>
 <div class="bars rv">{bars}</div>
-<p class="src">נפח חיפוש חודשי ב-Google Ads, ארה"ב, ממוצע דצמבר 2025 עד נובמבר 2026, דרך DataForSEO. "how to hire construction workers" עמד בממוצע על 390 אבל הגיע ל-2,400 בספטמבר 2026.</p>
+<p class="src">נפח חיפוש חודשי ב-Google Ads, ארה"ב, ממוצע דצמבר 2025 עד נובמבר 2026, דרך DataForSEO. <bdi>"how to hire construction workers"</bdi> עמד בממוצע על 390 אבל הגיע ל-2,400 בספטמבר 2026.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
