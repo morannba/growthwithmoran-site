@@ -79,7 +79,7 @@ GOOGLE_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={
               f"gtag('js',new Date());gtag('config','{GOOGLE_TAG_ID}',{{allow_enhanced_conversions:true}});</script>")
 WA_CLICK_JS = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"]');"
                "if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname,link_location:a.className||'link'})}catch(x){}}});")
-# LinkedIn Insight Tag. Both IDs come from Campaign Manager (Analyze > Insight Tag / Conversion tracking); empty = off.
+# LinkedIn Insight Tag. Both IDs come from Campaign Manager (Insight Tag / Conversion tracking); empty = off.
 LINKEDIN_PARTNER_ID = ""
 LINKEDIN_CONVERSION_ID = ""  # "Lead" conversion fired by site.js when the contact form is sent
 LINKEDIN_TAG = ("" if not LINKEDIN_PARTNER_ID else
@@ -253,16 +253,8 @@ def guides(lang):
             meta["alt"] = f"{obase}{m['slug']}/"
         emit(lang, f"{base}{m['slug']}/", meta, body)
 
-SECTOR_HE = {"Construction": "בנייה", "Civil Engineering": "הנדסה אזרחית", "Therapy": "טיפול ושיקום", "Physicians & Surgeons": "רופאים ומנתחים",
-             "Personal Care & Home Health": "סיעוד ביתי וטיפול אישי", "Nursing": "אחיות", "Food Preparation & Service": "מזון והגשה",
-             "Accounting": "הנהלת חשבונות", "Software Development": "פיתוח תוכנה", "Driving": "נהגים", "Retail": "קמעונאות",
-             "Production & Manufacturing": "ייצור ותעשייה"}
-
-
-def snapshot(lang="en"):
+def snapshot():
     import json
-    he = lang == "he"
-    nm = (lambda n: SECTOR_HE.get(n, n)) if he else (lambda n: n)
     d = json.load(open(HERE / "data" / "snapshot-sectors.json"))
     sec = {x["name"]: x for x in d["sectors"]}
     hi = {"Construction": "c", "Civil Engineering": "c", "Therapy": "h", "Physicians & Surgeons": "h", "Personal Care & Home Health": "h",
@@ -272,13 +264,13 @@ def snapshot(lang="en"):
     X = lambda v: L + (v - x0) / (x1 - x0) * (W - L - R)
     Y = lambda v: T_ + (y1 - v) / (y1 - y0) * (Hh - T_ - B)
     g = [f'<rect x="{X(100):.0f}" y="{Y(y1):.0f}" width="{X(x1)-X(100):.0f}" height="{Y(1)-Y(y1):.0f}" fill="#ff5b3d" opacity=".07"/>',
-         f'<text x="{X(x1)-8:.0f}" y="{Y(y1)+18:.0f}" text-anchor="end" font-size="13" fill="#4d6359">{"יותר ביקוש מ-2020, ומשרות נשארות פתוחות" if he else "More demand than 2020, and postings stay open"}</text>']
+         f'<text x="{X(x1)-8:.0f}" y="{Y(y1)+18:.0f}" text-anchor="end" font-size="13" fill="#4d6359">More demand than 2020, and postings stay open</text>']
     for v in (60, 100, 150, 200):
         g.append(f'<line x1="{X(v):.0f}" x2="{X(v):.0f}" y1="{T_}" y2="{Hh-B}" stroke="#0d2a21" stroke-opacity="{.35 if v==100 else .08}"/><text x="{X(v):.0f}" y="{Hh-B+20}" text-anchor="middle" font-size="12" fill="#4d6359">{v}</text>')
     for v in (.7, 1.0, 1.3, 1.6):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}" stroke="#0d2a21" stroke-opacity="{.35 if v==1 else .08}"/><text x="{L-8}" y="{Y(v)+4:.0f}" text-anchor="end" font-size="12" fill="#4d6359">{v:.1f}×</text>')
-    g.append(f'<text x="{(L+W-R)/2:.0f}" y="{Hh-8}" text-anchor="middle" font-size="13" fill="#0d2a21">{"מודעות דרושים מול פברואר 2020 (=100)" if he else "Job postings vs. February 2020 (= 100)"}</text>')
-    g.append(f'<text transform="translate(14 {(T_+Hh-B)/2:.0f}) rotate(-90)" text-anchor="middle" font-size="13" fill="#0d2a21">{"משרות פתוחות לכל משרה חדשה, מול 2020" if he else "Open postings per new posting, vs. 2020"}</text>')
+    g.append(f'<text x="{(L+W-R)/2:.0f}" y="{Hh-8}" text-anchor="middle" font-size="13" fill="#0d2a21">Job postings vs. February 2020 (= 100)</text>')
+    g.append(f'<text transform="translate(14 {(T_+Hh-B)/2:.0f}) rotate(-90)" text-anchor="middle" font-size="13" fill="#0d2a21">Open postings per new posting, vs. 2020</text>')
     col = {"c": "#ff5b3d", "h": "#0d2a21", "o": "#6f8a7d"}
     off = {"Construction": (10, 4, "start"), "Civil Engineering": (10, -8, "start"), "Therapy": (-10, -8, "end"), "Physicians & Surgeons": (6, 24, "end"),
            "Personal Care & Home Health": (-10, -10, "end"), "Nursing": (10, 4, "start"), "Food Preparation & Service": (10, 4, "start"), "Accounting": (10, -6, "start"),
@@ -286,11 +278,11 @@ def snapshot(lang="en"):
     for x in d["sectors"]:
         k = hi.get(x["name"])
         cx, cy = X(min(x1, x["total"])), Y(max(y0, min(y1, x["stale"])))
-        g.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{7 if k=="c" else 5.5 if k else 3.5}" fill="{col.get(k, "#0d2a21")}" fill-opacity="{1 if k else .18}"><title>{H.escape(nm(x["name"]))}: {x["total"]}, {x["stale"]}×</title></circle>')
+        g.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{7 if k=="c" else 5.5 if k else 3.5}" fill="{col.get(k, "#0d2a21")}" fill-opacity="{1 if k else .18}"><title>{H.escape(x["name"])}: {x["total"]}, {x["stale"]}×</title></circle>')
         if k:
             dx, dy, a = off[x["name"]]
-            g.append(f'<text x="{cx+dx:.1f}" y="{cy+dy:.1f}" text-anchor="{a}" font-size="{14 if k=="c" else 12.5}" font-weight="{600 if k=="c" else 400}" fill="{col[k]}">{H.escape(nm(x["name"]))}</text>')
-    svg = f'<svg direction="ltr" viewBox="0 0 {W} {Hh}" role="img" aria-label="Scatter plot of 47 US job sectors: demand against how long postings stay open. Construction and civil engineering sit high on both.">{"".join(g)}</svg>'
+            g.append(f'<text x="{cx+dx:.1f}" y="{cy+dy:.1f}" text-anchor="{a}" font-size="{14 if k=="c" else 12.5}" font-weight="{600 if k=="c" else 400}" fill="{col[k]}">{H.escape(x["name"])}</text>')
+    svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Scatter plot of 47 US job sectors: demand against how long postings stay open. Construction and civil engineering sit high on both.">{"".join(g)}</svg>'
     rows = ["Construction", "Civil Engineering", "Personal Care & Home Health", "Therapy", "Physicians & Surgeons", "Nursing", "Production & Manufacturing", "Software Development"]
     tbl = "".join(f'<tr class="{"hi" if hi[r]=="c" else ""}"><td>{H.escape(r)}</td><td class="n">{sec[r]["total"]:.0f}</td><td class="n">{sec[r]["yoy"]:+.1f}%</td><td class="n">{sec[r]["stale"]:.2f}×</td></tr>' for r in rows)
     search = [("construction staffing", 720, ""), ("how to hire construction workers", 390, "peaked at 2,400 in Sep 2026"), ("construction labor shortage", 260, ""),
@@ -298,8 +290,6 @@ def snapshot(lang="en"):
               ("manufacturing recruiting software", 20, ""), ("home care recruiting", 10, ""), ("trucking recruiting software", 10, "")]
     bars = "".join(f'<div class="bar{" c" if "construction" in k else ""}"><span>{H.escape(k)}</span><div class="tr"><i style="width:{v/720*100:.1f}%"></i></div><span class="val">{v:,}/mo</span></div>' for k, v, _ in search)
     c = sec["Construction"]; ce = sec["Civil Engineering"]
-    if he:
-        return snapshot_he(d, sec, svg, nm, hi)
     body = f"""
 <section class="snap-h dark"><div class="wrap">
 <span class="tag">Market snapshot · sample research, self-initiated · data as of {d['asof']}</span>
@@ -366,18 +356,7 @@ def snapshot(lang="en"):
     emit("en", "en/market-research/sample-ai-recruiting-us/", dict(
         title="Sample market snapshot: where should an AI recruiting product enter the US? | Moran Wiesel",
         description="A self-initiated sample of market research: which US industry an AI recruiting startup should enter first, from Indeed job postings, search demand and the competitive field.",
-        nav="research", alt="market-research/sample-ai-recruiting-us/"), body)
-
-
-from snapshot_he import snapshot_he_body
-
-
-def snapshot_he(d, sec, svg, nm, hi):
-    body = snapshot_he_body(d, sec, svg, nm, hi)
-    emit("he", "market-research/sample-ai-recruiting-us/", dict(
-        title="מחקר שוק לדוגמה: לאיזה ענף בארה\"ב מוצר גיוס מבוסס AI צריך להיכנס קודם? | מורן ויזל",
-        description="מחקר שוק לדוגמה, ביוזמה שלי: באיזה ענף בארה\"ב סטארט-אפ ישראלי עם מוצר גיוס מבוסס AI צריך להתחיל, לפי מודעות דרושים, ביקוש בחיפוש ותמונת התחרות.",
-        nav="research", alt="en/market-research/sample-ai-recruiting-us/"), body)
+        nav="research"), body)
 
 
 def main():
@@ -401,7 +380,6 @@ def main():
             body = body.replace('href="{r}"', 'href="{r}' + HE_HOME + '"')
         emit(lang, (Path("en") if lang == "en" else Path()) / sub, meta, body)
     snapshot()
-    snapshot("he")
     for lang in ("en", "he"):
         services(lang)
         guides(lang)

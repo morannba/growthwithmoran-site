@@ -245,7 +245,7 @@ document.querySelectorAll('form.f').forEach(f=>f.addEventListener('submit',async
   e.preventDefault(); const m=f.querySelector('.msg'), d=Object.fromEntries(new FormData(f));
   m.textContent=f.dataset.sending;
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'growthwithmoran.com: '+(d.company||d.name||''),from_name:'growthwithmoran.com',replyto:d.email,...d,page:location.pathname+location.search})});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:(/utm_source=linkedin/i.test(location.search)?'[LinkedIn lead] ':'')+'growthwithmoran.com: '+(d.company||d.name||''),from_name:'growthwithmoran.com',replyto:d.email,...d,page:location.pathname+location.search})});
     if(!r.ok)throw 0; m.textContent=f.dataset.ok; f.reset();
     try{gtag('event','generate_lead',{form:'contact'})}catch(x){}
     try{const li=document.body.dataset.liConv;if(li&&window.lintrk)lintrk('track',{conversion_id:+li})}catch(x){}
