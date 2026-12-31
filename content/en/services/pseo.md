@@ -3,7 +3,7 @@ title: Programmatic SEO: thousands of pages built from real data
 short: Programmatic SEO
 order: 7
 seo_title: Programmatic SEO for businesses with data
-description: Thousands of pages built from real data, released in controlled waves so Google does not treat them as spam. The fccid.info case study is the proof.
+description: Thousands of pages built from real data, released in controlled waves so Google does not treat them as spam. The case study shows what works and what doesn't.
 cta: Do you have data you could build pages from?
 ---
 Programmatic SEO means building hundreds or thousands of pages from a data set you already have or can get, where each page answers one specific question.
@@ -17,4 +17,4 @@ Programmatic SEO means building hundreds or thousands of pages from a data set y
 
 ## Case study
 
-fccid.info is a client site I do SEO for. It is built on a public data set of more than 350 thousand records. The details of the process are in the case study summary.
+Two data sites I've worked on: a client's, released in waves, which grew steadily; and my own, launched with tens of thousands of pages at once, which was hit. The process and the lesson are in [the case study](/en/guides/programmatic-seo-case-study/).
