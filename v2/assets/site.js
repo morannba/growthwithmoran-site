@@ -241,13 +241,16 @@ addEventListener('scroll',hdrState,{passive:true});hdrState();
 document.querySelector('.burger')?.addEventListener('click',e=>{const o=document.body.classList.toggle('menu');e.currentTarget.setAttribute('aria-expanded',o)});
 
 /* ---------- contact form (Web3Forms) ---------- */
+/* remember the first landing URL's utm_* for the session, so a lead that browses before writing keeps its source */
+let src='';try{if(/utm_/.test(location.search)&&!sessionStorage.getItem('gwm_src'))sessionStorage.setItem('gwm_src',location.search.slice(1));src=sessionStorage.getItem('gwm_src')||''}catch(x){src=location.search.slice(1)}
 document.querySelectorAll('form.f').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault(); const m=f.querySelector('.msg'), d=Object.fromEntries(new FormData(f));
   m.textContent=f.dataset.sending;
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:'growthwithmoran.com: '+(d.company||d.name||''),from_name:'growthwithmoran.com',replyto:d.email,...d})});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:f.dataset.key,subject:(/utm_source=linkedin/i.test(src)?'[LinkedIn lead] ':'')+'growthwithmoran.com: '+(d.company||d.name||''),from_name:'growthwithmoran.com',replyto:d.email,...d,page:location.pathname+location.search,source:src})});
     if(!r.ok)throw 0; m.textContent=f.dataset.ok; f.reset();
     try{gtag('event','generate_lead',{form:'contact'})}catch(x){}
+    try{const li=document.body.dataset.liConv;if(li&&window.lintrk)lintrk('track',{conversion_id:+li})}catch(x){}
   }catch(x){m.textContent=f.dataset.err}
 }));
 }

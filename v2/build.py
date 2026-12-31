@@ -79,6 +79,15 @@ GOOGLE_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={
               f"gtag('js',new Date());gtag('config','{GOOGLE_TAG_ID}',{{allow_enhanced_conversions:true}});</script>")
 WA_CLICK_JS = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"]');"
                "if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname,link_location:a.className||'link'})}catch(x){}}});")
+# LinkedIn Insight Tag. Both IDs come from Campaign Manager (Insight Tag / Conversion tracking); empty = off.
+LINKEDIN_PARTNER_ID = ""
+LINKEDIN_CONVERSION_ID = ""  # "Lead" conversion fired by site.js when the contact form is sent
+LINKEDIN_TAG = ("" if not LINKEDIN_PARTNER_ID else
+                f'<script>_linkedin_partner_id="{LINKEDIN_PARTNER_ID}";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];'
+                "window._linkedin_data_partner_ids.push(_linkedin_partner_id);</script>"
+                "<script>(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}"
+                "var s=document.getElementsByTagName('script')[0],b=document.createElement('script');b.async=true;"
+                "b.src='https://snap.licdn.com/li.lms-analytics/insight.min.js';s.parentNode.insertBefore(b,s)})(window.lintrk);</script>")
 BUILT = []  # (url, lang) for the sitemap
 
 
@@ -96,6 +105,8 @@ def head_extra(lang, meta):
         other = "he" if lang == "en" else "en"
         out += [f'<link rel="alternate" hreflang="{lang}" href="{full}">', f'<link rel="alternate" hreflang="{other}" href="{alt_full}">']
     out.append(GOOGLE_TAG)
+    if LINKEDIN_TAG:
+        out.append(LINKEDIN_TAG)
     return "\n".join(out)
 
 
@@ -121,7 +132,7 @@ def shell(lang, meta, body, r):
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {head_extra(lang, meta)}
 </head>
-<body>
+<body{f' data-li-conv="{LINKEDIN_CONVERSION_ID}"' if LINKEDIN_CONVERSION_ID and not PREVIEW else ''}>
 <header class="hdr"><div class="wrap">
 <a class="mark" href="{r}{home}">{MARK_SVG}Growth with Moran</a>
 <button class="burger" aria-label="{t['menu']}" aria-expanded="false"><span></span><span></span></button>
