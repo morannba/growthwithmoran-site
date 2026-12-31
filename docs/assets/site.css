@@ -401,3 +401,16 @@ h1,h2,h3,.big,.row,blockquote,.mark,.split .k,.route .card .k,.sheet .n,.doc .t{
 .teaser p{margin:0;color:var(--mist);max-width:60ch}
 .teaser .arw{font-size:30px}
 .plot{overflow-x:auto}.plot svg{min-width:640px}
+
+/* professional terms beside the plain questions */
+.q .term{display:inline-block;font:500 13px var(--body);letter-spacing:.01em;color:var(--deep);background:rgba(255,91,61,.14);border-radius:99px;padding:4px 11px;margin-bottom:12px}
+.voc{padding:clamp(70px,11vh,130px) 0;border-top:1px solid rgba(13,42,33,.15)}
+.voc h2{font-size:clamp(34px,4vw,60px);margin-bottom:44px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(13,42,33,.2)}
+.vgrid>div{padding:26px 26px 30px 0;border-bottom:1px solid rgba(13,42,33,.2)}
+.vgrid>div:not(:nth-child(3n+1)){padding-inline-start:26px;border-inline-start:1px solid rgba(13,42,33,.2)}
+.vgrid b{display:block;font:500 clamp(22px,1.9vw,28px)/1.15 var(--display);font-variation-settings:"opsz" 11;margin-bottom:10px}
+.vgrid>div:last-child b{color:var(--coral)}
+.vgrid p{margin:0;color:var(--muted);font-size:15.5px}
+[dir=rtl] .vgrid b{font-family:"Bodoni Moda",serif;text-align:right}
+@media(max-width:820px){.vgrid{grid-template-columns:1fr}.vgrid>div:not(:nth-child(3n+1)){padding-inline-start:0;border-inline-start:0}.vgrid>div{padding:20px 0}}
