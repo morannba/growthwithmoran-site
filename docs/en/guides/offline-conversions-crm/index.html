@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline conversion import: send closed deals from your CRM back to Google Ads</title>
+<meta name="claude:search" content="A preview of a consultant's website for market research and go-to-market strategy, with a deep green and coral design built around animated topographic contour lines, a scroll story from research to decision to execution, a list of questions, services and a contact form.">
+<meta name="description" content="Offline conversions in plain terms: keep the gclid with the lead in your CRM, and tell Google who closed and for how much, so campaigns go looking for more customers like them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Frank+Ruhl+Libre:wght@300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://growthwithmoran.com/en/guides/offline-conversions-crm/">
+<meta property="og:title" content="Offline conversion import: send closed deals from your CRM back to Google Ads">
+<meta property="og:description" content="Offline conversions in plain terms: keep the gclid with the lead in your CRM, and tell Google who closed and for how much, so campaigns go looking for more customers like them.">
+<meta property="og:url" content="https://growthwithmoran.com/en/guides/offline-conversions-crm/">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://growthwithmoran.com/en/guides/offline-conversions-crm/">
+<link rel="alternate" hreflang="he" href="https://growthwithmoran.com/guides/offline-conversions-crm/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-979361646"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-979361646',{allow_enhanced_conversions:true});</script>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+<a class="mark" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="12" cy="12" rx="10.5" ry="8"/><ellipse cx="13" cy="11.5" rx="6.5" ry="4.8"/><circle cx="14" cy="11" r="2.2" fill="#ff5b3d" stroke="none"/></svg>Growth with Moran</a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+<nav class="nav"><a href="/en/market-research/">Market research</a><a href="/en/services/">Services</a><a href="/en/about/">About</a><a href="/en/guides/" aria-current=page>Guides</a><a class="lang" href="/guides/offline-conversions-crm/" hreflang="he">עברית</a><a class="cta" href="/en/contact/">Contact</a></nav>
+</div></header>
+<main>
+<article class="post pale"><div class="wrap" style="display:block"><header><h1>How to teach Google Ads which leads became customers</h1><p class="meta">2 min read</p></header></div><div class="wrap"><div class="prose"><p>Google Ads knows who filled in a form. It doesn't know which of them bought. Without that information it treats a student checking prices and a lead that closed a $10,000 deal exactly the same.</p>
+<h2 id="s2">The idea</h2>
+<p>Every ad click gets a unique identifier called the <strong>gclid</strong>, which appears in the landing page URL. If you store it with the lead, you can later tell Google: "this click became a customer, worth this much."</p>
+<h2 id="s4">Step 1: capture the identifier</h2>
+<ul><li>Add a hidden field called <code>gclid</code> to the form.</li><li>A small script on the site reads the value from the URL, stores it in a cookie, and fills the field even if the visitor browsed several pages first.</li><li>Check that the field reaches the CRM and is saved on the lead.</li></ul>
+<p>While you're at it, store <code>utm_source</code>, <code>utm_campaign</code> and <code>fbclid</code> too, so you know where every lead came from.</p>
+<h2 id="s7">Step 2: create an Import conversion</h2>
+<p>In Google Ads, create a new conversion of type <strong>Import</strong>, then <strong>CRM, files or other data sources</strong>. Give it a clear name such as "Closed customer".</p>
+<h2 id="s9">Step 3: send the data</h2>
+<p>Three ways, from simplest to most advanced:</p>
+<ol><li><strong>A file</strong> uploaded by hand once a week: gclid, conversion name, date and time, and value.</li><li><strong>A scheduled Google Sheet</strong> that Google pulls from automatically.</li><li><strong>A direct connection</strong>: HubSpot and Salesforce have built-in integrations; other systems work through Make, Zapier or the API.</li></ol>
+<h2 id="s12">Step 4: give it time</h2>
+<p>Once there are a few dozen "customer" conversions a month, you can make them primary and move to value-based bidding. This is the point where most accounts start bringing fewer leads, but more customers.</p>
+<h2 id="s14">An important note</h2>
+<p>Leads that come by phone or chat don't carry a gclid automatically. That's where Enhanced Conversions for Leads comes in, matching by hashed email or phone number. It deserves its own conversation.</p></div><nav class="toc"><b>On this page</b><a href="#s2">The idea</a><a href="#s4">Step 1: capture the identifier</a><a href="#s7">Step 2: create an Import conversion</a><a href="#s9">Step 3: send the data</a><a href="#s12">Step 4: give it time</a><a href="#s14">An important note</a></nav></div></article><section class="close dark" id="contact"><canvas class="bg" data-terrain="close" aria-hidden="true"></canvas><div class="wrap"><div class="rv"><h2>Tell me the decision <em>in front of you.</em></h2><p class="note">A few lines are enough: what the product does, which market you are in or want to enter, and what you need to decide. I usually reply the same day.</p><a class="wa" href="https://wa.me/972547558358?text=Hi%20Moran%2C%20I%20found%20you%20on%20growthwithmoran.com">Or WhatsApp: +972 54-755-8358 <span class="arw">→</span></a></div><form class="f rv" data-key="4787cd2e-e46f-48c2-aabe-cf38d67b1ad3" data-sending="Sending…" data-ok="Thanks. I'll reply soon, usually the same day." data-err="That didn't go through. WhatsApp works too: +972 54-755-8358."><label>Name<input id="f-name" name="name" required autocomplete="name"></label><label>Work email<input id="f-email" name="email" type="email" required autocomplete="email"></label><label>Company or website<input id="f-company" name="company" autocomplete="organization"></label><label>What are you trying to decide?<textarea id="f-what" name="message" required></textarea></label><input type="checkbox" name="botcheck" hidden tabindex="-1"><button class="btn" type="submit">Send <span class="arw">→</span></button><p class="msg" role="status"></p></form></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+<div><a class="mark" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="12" cy="12" rx="10.5" ry="8"/><ellipse cx="13" cy="11.5" rx="6.5" ry="4.8"/><circle cx="14" cy="11" r="2.2" fill="#ff5b3d" stroke="none"/></svg>Growth with Moran</a><p>Market research, go-to-market strategy and the execution that carries it out.</p></div>
+<div><h4>Work</h4><ul><li><a href="/en/market-research/">Market research</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/guides/">Guides</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="https://wa.me/972547558358">WhatsApp</a></li><li><a href="/en/contact/">Contact</a></li></ul></div>
+<div><h4>Language</h4><ul><li><a href="/en/">English</a></li><li><a href="/">עברית</a></li></ul></div>
+<div class="base"><span>© 2026 Moran Wiesel</span><span>growthwithmoran.com</span></div>
+</div></footer>
+<script src="/assets/site.js"></script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname,link_location:a.className||'link'})}catch(x){}}});</script>
+</body>
+</html>
