@@ -26,7 +26,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,
 
 T = {
     "en": dict(dir="ltr", nav=[("research", "Market research", "en/market-research/"), ("services", "Services", "en/services/"),
-                               ("about", "About", "en/about/"), ("guides", "Guides", "en/guides/")],
+                               ("about", "About", "en/about/")],
                cta=("Contact", "en/contact/"), other=("עברית", ""), menu="Menu",
                form=dict(name="Name", email="Work email", company="Company or website", what="What are you trying to decide?",
                          send="Send", sending="Sending…", ok="Thanks. I'll reply soon, usually the same day.",
@@ -227,7 +227,9 @@ def guides(lang):
     note = f'<p class="gnote">{l["guides_note"]}</p>' if l["guides_note"] else ""
     body = (f'<section class="ph pale"><canvas class="fig" data-terrain="figure" data-seed="7" data-labels="[]" aria-hidden="true"></canvas><div class="wrap"><h1>{l["guides_h"]}</h1><p class="lede rv">{l["guides_p"]}</p></div></section>'
             f'<section><div class="wrap arch">{note}{rows}</div></section>{{close}}')
-    url = ("en/" if lang == "en" else "") + "guides/"
+    if lang == "en":
+        return  # no English guides yet: the English site must not link into Hebrew articles
+    url = "guides/"
     emit(lang, url, dict(title=l["guides_h"] + " | Growth with Moran", description=l["guides_p"], nav="guides"), body)
     if lang != "he":
         return
