@@ -72,6 +72,33 @@ def close_html(lang):
             f'</div>{form_html(t)}</div></section>')
 
 
+SITE_URL = "https://growthwithmoran.com"
+GOOGLE_TAG_ID = "AW-979361646"  # Google Ads tag; also feeds GA4 "growth with moran". Do not add a second GA4 config.
+GOOGLE_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_TAG_ID}"></script>\n'
+              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+              f"gtag('js',new Date());gtag('config','{GOOGLE_TAG_ID}',{{allow_enhanced_conversions:true}});</script>")
+WA_CLICK_JS = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"]');"
+               "if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname,link_location:a.className||'link'})}catch(x){}}});")
+BUILT = []  # (url, lang) for the sitemap
+
+
+def head_extra(lang, meta):
+    if PREVIEW:
+        return ""
+    url = meta["_url"]
+    full = f"{SITE_URL}/{url}" if url else SITE_URL + "/"
+    out = [f'<link rel="canonical" href="{full}">', f'<meta property="og:title" content="{H.escape(meta["title"])}">',
+           f'<meta property="og:description" content="{H.escape(meta["description"])}">', f'<meta property="og:url" content="{full}">',
+           '<meta property="og:type" content="website">']
+    if "alt" in meta:
+        alt = meta["alt"]
+        alt_full = f"{SITE_URL}/{alt}" if alt else SITE_URL + "/"
+        other = "he" if lang == "en" else "en"
+        out += [f'<link rel="alternate" hreflang="{lang}" href="{full}">', f'<link rel="alternate" hreflang="{other}" href="{alt_full}">']
+    out.append(GOOGLE_TAG)
+    return "\n".join(out)
+
+
 def shell(lang, meta, body, r):
     t = T[lang]
     nav = "".join(f'<a href="{r}{href}"{" aria-current=page" if meta.get("nav") == key else ""}>{label}</a>' for key, label, href in t["nav"])
@@ -91,6 +118,8 @@ def shell(lang, meta, body, r):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{r}assets/site.css">
+<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+{head_extra(lang, meta)}
 </head>
 <body>
 <header class="hdr"><div class="wrap">
@@ -109,6 +138,7 @@ def shell(lang, meta, body, r):
 <div class="base"><span>© 2026 Moran Wiesel</span><span>growthwithmoran.com</span></div>
 </div></footer>
 <script src="{r}assets/site.js"></script>
+{"" if PREVIEW else "<script>" + WA_CLICK_JS + "</script>"}
 </body>
 </html>
 """
@@ -153,6 +183,8 @@ def emit(lang, url, meta, body):
         url = Path("he")
     depth = len(url.parts)
     r = "../" * depth if PREVIEW else "/"
+    meta = dict(meta, _url="" if str(url) == "." else str(url).strip("/") + "/")
+    BUILT.append(meta["_url"])
     dest = OUT / url / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(shell(lang, meta, body, r))
@@ -171,7 +203,7 @@ def services(lang):
                     f'<p>{H.escape(m["description"])}</p><canvas data-glyph="{GLYPH.get(m["slug"], 9)}"></canvas></a>')
     body = (f'<section class="ph pale"><div class="wrap"><h1>{l["svc_h"]}</h1><p class="lede rv">{l["svc_p"]}</p></div></section>'
             f'<section class="pale"><div class="wrap idx">{"".join(rows)}</div></section>{{close}}')
-    emit(lang, l["svc_base"], dict(title=("Services" if lang == "en" else "שירותים") + " | Growth with Moran", description=l["svc_p"].replace("<em>", "").replace("</em>", ""), nav="services"), body)
+    emit(lang, l["svc_base"], dict(title=("Services" if lang == "en" else "שירותים") + " | Growth with Moran", description=l["svc_p"].replace("<em>", "").replace("</em>", ""), nav="services", alt="services/" if lang == "en" else "en/services/"), body)
     for m in items:
         if m["slug"] == "market-research":
             continue
@@ -183,7 +215,8 @@ def services(lang):
                 f'<section class="svc"><div class="wrap"><aside><canvas data-glyph="{GLYPH.get(m["slug"], 9)}"></canvas><p>{H.escape(m.get("cta", ""))}</p>'
                 f'<a class="btn" href="#contact">{l["talk"]} <span class="arw">→</span></a></aside><div class="prose">{html_body}</div></div></section>'
                 f'<section class="more"><div class="wrap"><h2>{l["more"]}</h2><div class="scroll">{others}</div></div></section>{{close}}')
-        emit(lang, l["svc_base"] + m["slug"] + "/", dict(title=m.get("seo_title", m["title"]), description=m["description"], nav="services"), body)
+        alt = ("services/" if lang == "en" else "en/services/") + m["slug"] + "/"
+        emit(lang, l["svc_base"] + m["slug"] + "/", dict(title=m.get("seo_title", m["title"]), description=m["description"], nav="services", alt=alt), body)
 
 
 def guides(lang):
@@ -322,6 +355,11 @@ def main():
         text = src.read_text()
         m = re.match(r"<!--(.*?)-->\s*", text, re.S)
         meta = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in m.group(1).strip().splitlines())}
+        if rel.stem == "404":
+            if not PREVIEW:
+                meta["_url"] = "404.html"
+                (OUT / "404.html").write_text(shell(lang, meta, text[m.end():], "/"))
+            continue
         sub = rel.with_suffix("") if rel.stem != "index" else rel.parent
         body = text[m.end():]
         if lang == "he":
@@ -331,6 +369,14 @@ def main():
     for lang in ("en", "he"):
         services(lang)
         guides(lang)
+    if not PREVIEW:
+        # old market-research service URLs now live at /market-research/
+        for old, new in (("services/market-research/", "market-research/"), ("en/services/market-research/", "en/market-research/")):
+            (OUT / old).mkdir(parents=True, exist_ok=True)
+            (OUT / old / "index.html").write_text(f'<!doctype html><html><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE_URL}/{new}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/{new}"></head><body><a href="/{new}">{SITE_URL}/{new}</a></body></html>')
+        urls = sorted(set(BUILT))
+        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                         + "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     if PREVIEW and not (OUT / "index.html").exists():
         (OUT / "index.html").write_text('<!DOCTYPE html><meta charset="utf-8"><title>Growth with Moran</title><meta http-equiv="refresh" content="0;url=en/index.html"><a href="en/index.html">English</a>')
 
