@@ -80,8 +80,8 @@ GOOGLE_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={
 WA_CLICK_JS = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"]');"
                "if(a){try{gtag('event','whatsapp_click',{page_path:location.pathname,link_location:a.className||'link'})}catch(x){}}});")
 # LinkedIn Insight Tag. Both IDs come from Campaign Manager (Insight Tag / Conversion tracking); empty = off.
-LINKEDIN_PARTNER_ID = ""
-LINKEDIN_CONVERSION_ID = ""  # "Lead" conversion fired by site.js when the contact form is sent
+LINKEDIN_PARTNER_ID = "11630281"
+LINKEDIN_CONVERSION_ID = "33966137"  # "Lead" conversion fired by site.js when the contact form is sent
 LINKEDIN_TAG = ("" if not LINKEDIN_PARTNER_ID else
                 f'<script>_linkedin_partner_id="{LINKEDIN_PARTNER_ID}";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];'
                 "window._linkedin_data_partner_ids.push(_linkedin_partner_id);</script>"
