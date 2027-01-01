@@ -61,10 +61,11 @@ p{margin:0 0 1em}
 .hero .sub p{max-width:46ch;font-size:clamp(17px,1.4vw,20px);color:var(--mist);margin:0}
 .hero .acts{display:flex;gap:14px;flex-wrap:wrap}
 .hero .line{display:block;overflow:hidden}
-.hero .line>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards}
-.hero .line:nth-child(2)>span{animation-delay:.12s}.hero .line:nth-child(3)>span{animation-delay:.24s}
-@keyframes rise{to{transform:none}}
-.fade-in{opacity:0;animation:fin 1s .6s forwards}@keyframes fin{to{opacity:1}}
+/* the headline is readable from the first frame; the rise is a short settle, never a reveal */
+.hero .line>span{display:inline-block;animation:rise .7s cubic-bezier(.2,.7,.1,1) both}
+.hero .line:nth-child(2)>span{animation-delay:.06s}.hero .line:nth-child(3)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(.12em)}to{transform:none}}
+.fade-in{animation:fin .5s .15s both}@keyframes fin{from{opacity:.001}to{opacity:1}}
 @media(max-width:720px){.hero .sub{grid-template-columns:1fr}}
 
 /* statement */
