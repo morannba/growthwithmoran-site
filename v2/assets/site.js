@@ -1,5 +1,6 @@
 /* growthwithmoran v2: terrain engine + scroll motion. No libraries. */
-{
+/* Runs after the first paint, so the headline never waits for the contour maths. */
+const __gwm=()=>{
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = {deep:'#0d2a21', mist:'169,194,180', coral:'255,91,61', paper:'247,248,243', ink:'13,42,33'};
 const RTL=document.dir==='rtl';
@@ -253,4 +254,5 @@ document.querySelectorAll('form.f').forEach(f=>f.addEventListener('submit',async
     try{const li=document.body.dataset.liConv;if(li&&window.lintrk)lintrk('track',{conversion_id:+li})}catch(x){}
   }catch(x){m.textContent=f.dataset.err}
 }));
-}
+};
+requestAnimationFrame(()=>setTimeout(__gwm,0));

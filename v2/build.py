@@ -127,7 +127,7 @@ def shell(lang, meta, body, r):
 <meta name="claude:search" content="A preview of a consultant's website for market research and go-to-market strategy, with a deep green and coral design built around animated topographic contour lines, a scroll story from research to decision to execution, a list of questions, services and a contact form.">
 <meta name="description" content="{meta['description']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <link rel="stylesheet" href="{r}assets/site.css">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {head_extra(lang, meta)}
